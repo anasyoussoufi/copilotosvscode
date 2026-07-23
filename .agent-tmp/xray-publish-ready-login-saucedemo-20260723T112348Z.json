@@ -1,0 +1,15 @@
+{
+  "operation": "publish_xray_artifact",
+  "artifactPath": ".agent-tmp/xray-test-login-saucedemo-20260723T112348Z.json",
+  "sourceOperation": "create_xray_test",
+  "goldenReference": ".github/agents/examples/xray-create-test-golden.json",
+  "descriptionTemplate": "simple-3-lines",
+  "expectedStepCount": 5,
+  "qaChecks": {
+    "goldenCompared": true,
+    "descriptionValidated": true,
+    "stepsInNativeArray": true,
+    "requiredFieldsReady": true
+  },
+  "status": "READY_TO_PUBLISH"
+}

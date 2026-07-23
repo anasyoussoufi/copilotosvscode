@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "testExecutionKey": "AIM-243",
+  "testExecutionId": "10861",
+  "testRunId": "6a62003c9b4ae959f232209f",
+  "files": [
+    ".agent-tmp/playwright-run-login-saucedemo-20260723T112348Z/step-1-ouvrir-la-page-de-connexion-saucedemo.png",
+    ".agent-tmp/playwright-run-login-saucedemo-20260723T112348Z/step-2-saisir-le-nom-d-utilisateur.png",
+    ".agent-tmp/playwright-run-login-saucedemo-20260723T112348Z/step-3-saisir-le-mot-de-passe.png",
+    ".agent-tmp/playwright-run-login-saucedemo-20260723T112348Z/step-4-cliquer-sur-le-bouton-login.png",
+    ".agent-tmp/playwright-run-login-saucedemo-20260723T112348Z/step-5-verifier-l-acces-a-la-page-inventaire.png",
+    ".agent-tmp/playwright-run-login-saucedemo-20260723T112348Z/run-summary.html",
+    ".agent-tmp/playwright-run-login-saucedemo-20260723T112348Z/run-manifest.json",
+    ".agent-tmp/playwright-result-login-saucedemo-20260723T112348Z.json"
+  ],
+  "timestamp": "2026-07-23T11:51:40.849Z",
+  "cli": {
+    "create_test_execution": "◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }\n{\n  \"command\": \"create-test-execution\",\n  \"testExecution\": {\n    \"id\": \"10861\",\n    \"key\": \"AIM-243\",\n    \"self\": \"https://aimtesting.atlassian.net/rest/api/3/issue/10861\"\n  }\n}\n",
+    "link_issue": "◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }\n{\n  \"command\": \"link-issue\",\n  \"ok\": true,\n  \"testExecutionKey\": \"AIM-243\",\n  \"issueKey\": \"AIM-239\",\n  \"linkType\": \"Test\"\n}\n",
+    "add_tests": "◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]\n{\n  \"command\": \"add-tests\",\n  \"ok\": true,\n  \"testExecutionId\": \"10861\",\n  \"testIds\": [\n    \"AIM-239\"\n  ]\n}\n",
+    "get_test_run_attempt_1": "◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }\n{\n  \"command\": \"get-test-run\",\n  \"testExecutionId\": \"10861\",\n  \"testId\": \"AIM-239\",\n  \"run\": {\n    \"id\": \"6a62003c9b4ae959f232209f\",\n    \"status\": \"TO DO\"\n  }\n}\n",
+    "upload_evidence": "◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }\n{\n  \"command\": \"upload-evidence\",\n  \"testRunId\": \"6a62003c9b4ae959f232209f\",\n  \"files\": [\n    \"/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo-20260723T112348Z/step-1-ouvrir-la-page-de-connexion-saucedemo.png\",\n    \"/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo-20260723T112348Z/step-2-saisir-le-nom-d-utilisateur.png\",\n    \"/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo-20260723T112348Z/step-3-saisir-le-mot-de-passe.png\",\n    \"/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo-20260723T112348Z/step-4-cliquer-sur-le-bouton-login.png\",\n    \"/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo-20260723T112348Z/step-5-verifier-l-acces-a-la-page-inventaire.png\",\n    \"/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo-20260723T112348Z/run-summary.html\",\n    \"/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo-20260723T112348Z/run-manifest.json\",\n    \"/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-result-login-saucedemo-20260723T112348Z.json\"\n  ],\n  \"uploaded\": [\n    {\n      \"id\": \"step-1-ouvrir-la-page-de-connexion-saucedemo.png\",\n      \"filename\": \"step-1-ouvrir-la-page-de-connexion-saucedemo.png\",\n      \"fileSize\": 29490\n    },\n    {\n      \"id\": \"step-2-saisir-le-nom-d-utilisateur.png\",\n      \"filename\": \"step-2-saisir-le-nom-d-utilisateur.png\",\n      \"fileSize\": 30009\n    },\n    {\n      \"id\": \"step-3-saisir-le-mot-de-passe.png\",\n      \"filename\": \"step-3-saisir-le-mot-de-passe.png\",\n      \"fileSize\": 29131\n    },\n    {\n      \"id\": \"step-4-cliquer-sur-le-bouton-login.png\",\n      \"filename\": \"step-4-cliquer-sur-le-bouton-login.png\",\n      \"fileSize\": 124399\n    },\n    {\n      \"id\": \"step-5-verifier-l-acces-a-la-page-inventaire.png\",\n      \"filename\": \"step-5-verifier-l-acces-a-la-page-inventaire.png\",\n      \"fileSize\": 124399\n    },\n    {\n      \"id\": \"run-summary.html\",\n      \"filename\": \"run-summary.html\",\n      \"fileSize\": 1749\n    },\n    {\n      \"id\": \"run-manifest.json\",\n      \"filename\": \"run-manifest.json\",\n      \"fileSize\": 2002\n    },\n    {\n      \"id\": \"playwright-result-login-saucedemo-20260723T112348Z.json\",\n      \"filename\": \"playwright-result-login-saucedemo-20260723T112348Z.json\",\n      \"fileSize\": 3094\n    }\n  ]\n}\n"
+  }
+}

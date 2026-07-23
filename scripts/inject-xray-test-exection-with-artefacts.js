@@ -25,21 +25,32 @@ function requireFile(filePath, label) {
   return fs.readFileSync(filePath, 'utf8');
 }
 
-function runCli(argsArray) {
+function runCli(argsArray, cliEnv) {
   const cli = path.join(rootDir, '.mcp', 'jira-xray-tools', 'dist', 'cli.js');
   try {
-    const out = execFileSync('node', [cli, ...argsArray], { encoding: 'utf8' });
-    // try to extract JSON from output
-    const firstBrace = out.indexOf('{');
-    const json = firstBrace >= 0 ? out.slice(firstBrace) : out;
-    return { ok: true, raw: out, json: tryParse(json) };
+    const out = execFileSync('node', [cli, ...argsArray], { encoding: 'utf8', env: cliEnv });
+    return { ok: true, raw: out, json: extractLastJsonObject(out) };
   } catch (e) {
     return { ok: false, error: e.message, raw: e.stdout ? String(e.stdout) + String(e.stderr || '') : String(e) };
   }
 }
 
-function tryParse(s) {
-  try { return JSON.parse(s); } catch (_) { return null; }
+function extractLastJsonObject(raw) {
+  const candidates = [];
+  for (let i = 0; i < raw.length; i += 1) {
+    if (raw[i] === '{') candidates.push(i);
+  }
+
+  for (let i = candidates.length - 1; i >= 0; i -= 1) {
+    const candidate = raw.slice(candidates[i]).trim();
+    try {
+      return JSON.parse(candidate);
+    } catch (_) {
+      // continue until a valid trailing JSON object is found
+    }
+  }
+
+  return null;
 }
 
 async function main() {
@@ -47,6 +58,7 @@ async function main() {
   const mcpRaw = requireFile(mcpConfigPath, 'MCP config');
   const mcp = JSON.parse(mcpRaw);
   const runtimeEnv = mcp?.servers?.['jira-xray-tools']?.env || {};
+  const cliEnv = { ...process.env, ...runtimeEnv };
   const project = argv.project || runtimeEnv.JIRA_PROJECT_KEY;
   if (!project) throw new Error('Project key not provided and not found in MCP');
 
@@ -62,7 +74,7 @@ async function main() {
   const results = { cli: {}, steps: [], timestamp: new Date().toISOString() };
 
   // 1) create test execution
-  const create = runCli(['create-test-execution', '--summary', summary, '--project', project]);
+  const create = runCli(['create-test-execution', '--summary', summary, '--project', project], cliEnv);
   results.cli.create_test_execution = create.raw || create.error;
   if (!create.ok || !create.json) return finish(false, 'create_test_execution_failed', results);
   const testExecution = create.json;
@@ -72,14 +84,14 @@ async function main() {
 
   // 2) link issue if requested
   if (linkIssue) {
-    const link = runCli(['link-issue', '--test-exec-key', testExecutionKey, '--issue-key', linkIssue]);
+    const link = runCli(['link-issue', '--test-exec-key', testExecutionKey, '--issue-key', linkIssue], cliEnv);
     results.cli.link_issue = link.raw || link.error;
     if (!link.ok) return finish(false, 'link_issue_failed', results);
   }
 
   // 3) add tests
   if (testIds) {
-    const add = runCli(['add-tests', '--test-exec-id', String(testExecutionId), '--test-ids', testIds]);
+    const add = runCli(['add-tests', '--test-exec-id', String(testExecutionId), '--test-ids', testIds], cliEnv);
     results.cli.add_tests = add.raw || add.error;
     if (!add.ok) return finish(false, 'add_tests_failed', results);
   }
@@ -89,7 +101,7 @@ async function main() {
   const delayMs = parseInt(argv['delay-ms'] || '3000', 10);
   let runId = null;
   for (let attempt=1; attempt<=maxAttempts; attempt++) {
-    const g = runCli(['get-test-run', '--test-exec-id', String(testExecutionId), '--test-id', testIds.split(',')[0]]);
+    const g = runCli(['get-test-run', '--test-exec-id', String(testExecutionId), '--test-id', testIds.split(',')[0]], cliEnv);
     results.cli[`get_test_run_attempt_${attempt}`] = g.raw || g.error;
     if (g.ok && g.json && g.json.run && g.json.run.id) {
       runId = g.json.run.id; results.testRunId = runId; break;
@@ -100,7 +112,7 @@ async function main() {
 
   // 5) upload evidence
   if (files.length > 0) {
-    const upload = runCli(['upload-evidence', '--test-run-id', runId, '--files', files.join(',')]);
+    const upload = runCli(['upload-evidence', '--test-run-id', runId, '--files', files.join(',')], cliEnv);
     results.cli.upload_evidence = upload.raw || upload.error;
     if (!upload.ok) return finish(false, 'upload_evidence_failed', results);
     results.uploaded = upload.json || null;

@@ -48,3 +48,42 @@
     - xray-inject-20260723T051103.log
   blockers: none
   decisions: published via wrapper and injected with scripts/inject-xray-test.js; evidence uploaded to test run
+- date: 2026-07-23
+  action: created xray manual artifact for Saucedemo login
+  artifact: .agent-tmp/xray-manual-login-saucedemo-20260723T112348Z.json
+  handoff_manifest: .agent-tmp/xray-publish-ready-login-saucedemo-20260723T112348Z.json
+  projectKeyFromMCP: AIM
+  blockers: none
+  decisions: enforced canonical create_xray_test schema; kept steps in native action/data/result array; used simple 3-line description template; added empty automationReference for automation traceability
+- date: 2026-07-23
+  action: publish_xray_success
+  script: "node scripts/inject-xray-test.js --file .agent-tmp/xray-manual-login-saucedemo-20260723T112348Z.json"
+  issueKey: AIM-239
+  issueId: "10857"
+  issueBrowseUrl: https://aimtesting.atlassian.net/browse/AIM-239
+  stepCount: 5
+  verification: "get_test_steps called; 5 native steps returned"
+  blockers: none
+  decisions: deterministic publish path executed successfully
+- date: 2026-07-23
+  action: playwright_automate_and_publish_phase3_aim239
+  issueKey: AIM-239
+  testExecutionKey: AIM-241
+  conventions_confirmed:
+    - selectors_only_in_pom
+    - headless_run_with_env_flag
+    - xray_steps_kept_unchanged
+  reproducible_failures:
+    - initial publish wrapper failed when MCP env was not propagated to CLI (missing JIRA_BASE_URL)
+    - initial publish wrapper failed when CLI output parser selected non-JSON dotenv banner segment
+  decisions: patched wrapper to inject MCP env and parse trailing JSON payload deterministically
+- date: 2026-07-23
+  action: orchestrated_createxraytest_and_playwright_publish_saucedemo_login
+  artifact: .agent-tmp/xray-manual-login-saucedemo-20260723T112348Z.json
+  issueKey: AIM-239
+  issueBrowseUrl: https://aimtesting.atlassian.net/browse/AIM-239
+  testExecutionKey: AIM-241
+  executionManifest: .agent-tmp/xray-execution-manifest-login-saucedemo-20260723T112348Z.json
+  uploadedArtifactsCount: 8
+  blockers: none
+  decisions: followed deterministic publish path for createxraytest; executed headless Playwright run; attached screenshots and run artifacts to Xray test run

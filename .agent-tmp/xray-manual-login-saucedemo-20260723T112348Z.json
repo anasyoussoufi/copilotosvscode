@@ -1,0 +1,69 @@
+{
+  "operation": "create_xray_test",
+  "projectKey": "AIM",
+  "summary": "Vérifier la connexion Saucedemo avec des identifiants valides",
+  "description": "Objectif: Vérifier qu'un utilisateur valide peut se connecter a Saucedemo.\nPréconditions: Application Saucedemo accessible; Compte de test standard_user disponible.\nRésultat attendu global: L'utilisateur est authentifie et accede a l'inventaire produits.",
+  "steps": [
+    {
+      "action": "Ouvrir la page de connexion Saucedemo",
+      "data": "https://www.saucedemo.com",
+      "result": "La page de connexion s'affiche avec les champs Username, Password et le bouton Login."
+    },
+    {
+      "action": "Saisir le nom d'utilisateur",
+      "data": "standard_user",
+      "result": "Le champ Username contient la valeur saisie."
+    },
+    {
+      "action": "Saisir le mot de passe",
+      "data": "secret_sauce",
+      "result": "Le champ Password contient la valeur saisie masquee."
+    },
+    {
+      "action": "Cliquer sur le bouton Login",
+      "data": "Bouton Login",
+      "result": "La navigation est declenchee sans message d'erreur de connexion."
+    },
+    {
+      "action": "Verifier l'acces a la page inventaire",
+      "data": "URL contient /inventory.html et titre Products visible",
+      "result": "La page inventaire est affichee et la session utilisateur est ouverte."
+    }
+  ],
+  "priority": "Medium",
+  "requirement_links": [],
+  "story_links": [],
+  "preconditions": [
+    "Application Saucedemo accessible depuis un navigateur supporte",
+    "Identifiants valides disponibles: standard_user / secret_sauce",
+    "Aucune session utilisateur Saucedemo active avant le test"
+  ],
+  "test_data": [
+    {
+      "field": "URL",
+      "value": "https://www.saucedemo.com"
+    },
+    {
+      "field": "USERNAME",
+      "value": "standard_user"
+    },
+    {
+      "field": "PASSWORD",
+      "value": "secret_sauce"
+    }
+  ],
+  "dataset_row_proposal": [
+    {
+      "parameter": "USERNAME",
+      "value": "standard_user"
+    },
+    {
+      "parameter": "PASSWORD",
+      "value": "secret_sauce"
+    }
+  ],
+  "automationReference": "",
+  "assumptions": [],
+  "open_questions": [],
+  "status": "READY_FOR_REVIEW"
+}
