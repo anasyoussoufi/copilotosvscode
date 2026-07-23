@@ -1,0 +1,150 @@
+{
+	"name": "agente-jira-xray",
+	"publisher": "DanielChaconBaquerizo",
+	"version": "1.2.1",
+	"description": "Jira and Xray automation toolkit with CLI and VS Code extension entrypoints.",
+	"main": "./dist/extension.js",
+	"displayName": "Jira Xray Tools",
+	"icon": "images/icon.png",
+	"capabilities": {
+		"untrustedWorkspaces": {
+			"supported": true
+		}
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/danielichis/jira-xray-copilot.git"
+	},
+	"engines": {
+		"vscode": "^1.115.0"
+	},
+	"categories": [
+		"Other"
+	],
+	"keywords": [
+		"jira",
+		"xray",
+		"testing",
+		"qa",
+		"automation"
+	],
+	"activationEvents": [
+		"onStartupFinished",
+		"onCommand:jiraXray.configureCredentials",
+		"onCommand:jiraXray.testConnection",
+		"onCommand:jiraXray.createIssue",
+		"onCommand:jiraXray.createTest",
+		"onCommand:jiraXray.createTestExecution",
+		"onCommand:jiraXray.linkIssueToTestExecution",
+		"onCommand:jiraXray.addTestsToExecution",
+		"onCommand:jiraXray.getIssueDetails",
+		"onCommand:jiraXray.getIssueSummary",
+		"onCommand:jiraXray.getTestRun",
+		"onCommand:jiraXray.uploadEvidence"
+	],
+	"contributes": {
+		"commands": [
+			{
+				"command": "jiraXray.configureCredentials",
+				"title": "Jira Xray: Configure Credentials"
+			},
+			{
+				"command": "jiraXray.testConnection",
+				"title": "Jira Xray: Test Connection"
+			},
+			{
+				"command": "jiraXray.createIssue",
+				"title": "Jira Xray: Create Issue"
+			},
+			{
+				"command": "jiraXray.createTest",
+				"title": "Jira Xray: Create Test"
+			},
+			{
+				"command": "jiraXray.createTestExecution",
+				"title": "Jira Xray: Create Test Execution"
+			},
+			{
+				"command": "jiraXray.linkIssueToTestExecution",
+				"title": "Jira Xray: Link Issue To Test Execution"
+			},
+			{
+				"command": "jiraXray.addTestsToExecution",
+				"title": "Jira Xray: Add Tests To Execution"
+			},
+			{
+				"command": "jiraXray.getIssueDetails",
+				"title": "Jira Xray: Get Issue Details"
+			},
+			{
+				"command": "jiraXray.getIssueSummary",
+				"title": "Jira Xray: Get Issue Summary"
+			},
+			{
+				"command": "jiraXray.getTestRun",
+				"title": "Jira Xray: Get Test Run"
+			},
+			{
+				"command": "jiraXray.uploadEvidence",
+				"title": "Jira Xray: Upload Evidence"
+			}
+		],
+		"configuration": {
+			"title": "Jira Xray",
+			"properties": {
+				"jiraXray.jiraBaseUrl": {
+					"type": "string",
+					"default": "",
+					"description": "Base URL of your Jira Cloud instance, for example https://your-domain.atlassian.net"
+				},
+				"jiraXray.jiraEmail": {
+					"type": "string",
+					"default": "",
+					"description": "Atlassian account email used to authenticate against Jira."
+				},
+				"jiraXray.jiraProjectKey": {
+					"type": "string",
+					"default": "",
+					"description": "Default Jira project key used by the extension commands."
+				}
+			}
+		},
+		"mcpServerDefinitionProviders": [
+			{
+				"id": "jiraXray.mcpProvider",
+				"label": "Jira Xray Tools MCP"
+			}
+		]
+	},
+	"scripts": {
+		"start": "ts-node src/index.ts",
+		"cli": "ts-node src/cli.ts",
+		"mcp": "node dist/mcp.js",
+		"cli:help": "ts-node src/cli.ts help",
+		"build": "tsc",
+		"vscode:prepublish": "npm run build",
+		"build:run": "tsc && node dist/index.js",
+		"typecheck": "tsc --noEmit"
+	},
+	"author": "",
+	"license": "ISC",
+	"type": "commonjs",
+	"dependencies": {
+		"@modelcontextprotocol/sdk": "^1.17.5",
+		"axios": "^1.15.0",
+		"dotenv": "^17.4.1",
+		"form-data": "^4.0.5",
+		"zod": "^3.24.1"
+	},
+	"devDependencies": {
+		"@types/node": "^25.6.0",
+		"@types/vscode": "^1.115.0",
+		"ts-node": "^10.9.2",
+		"typescript": "^6.0.2"
+	},
+	"__metadata": {
+		"installedTimestamp": 1784582944436,
+		"targetPlatform": "undefined",
+		"size": 18049161
+	}
+}

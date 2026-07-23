@@ -1,0 +1,30 @@
+{
+  "name": "playwright",
+  "version": "1.0.0",
+  "description": "Ce dossier est réservé à l'automatisation Playwright du projet.",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:aim-221": "playwright test tests/aim-221-orangehrm-login.spec.ts",
+    "test:demoqa": "playwright test tests/demoqa-*.spec.ts",
+    "test:the-internet": "playwright test tests/the-internet.spec.ts",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "test:saucedemo:ci": "npx playwright test playwright/tests/saucedemo.login.spec.ts --project=chromium"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^26.1.1",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

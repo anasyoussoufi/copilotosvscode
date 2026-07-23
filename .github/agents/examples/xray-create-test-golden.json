@@ -1,0 +1,67 @@
+{
+  "operation": "create_xray_test",
+  "projectKey": "AIM",
+  "summary": "Vérifier la connexion Orange HRM avec des identifiants valides",
+  "description": "Objectif: Vérifier qu'un utilisateur valide peut se connecter à Orange HRM.\nPréconditions: Application accessible; Compte de test valide disponible.\nRésultat attendu global: L'utilisateur est authentifié et accède au tableau de bord.",
+  "steps": [
+    {
+      "action": "Ouvrir la page de connexion Orange HRM",
+      "data": "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login",
+      "result": "La page de connexion s'affiche avec Username, Password et Login."
+    },
+    {
+      "action": "Saisir le nom d'utilisateur",
+      "data": "${username}",
+      "result": "Le champ Username contient la valeur saisie."
+    },
+    {
+      "action": "Saisir le mot de passe",
+      "data": "${password}",
+      "result": "Le champ Password contient la valeur saisie (masquée)."
+    },
+    {
+      "action": "Cliquer sur le bouton Login",
+      "data": "Bouton Login",
+      "result": "La navigation aboutit vers /dashboard/index."
+    },
+    {
+      "action": "Vérifier l'accès au tableau de bord",
+      "data": "URL contient /dashboard/index; Header Dashboard visible",
+      "result": "Le tableau de bord est affiché et la session est ouverte."
+    }
+  ],
+  "priority": "Medium",
+  "requirement_links": [],
+  "story_links": [],
+  "preconditions": [
+    "Application accessible",
+    "Compte de test valide disponible"
+  ],
+  "test_data": [
+    {
+      "field": "URL",
+      "value": "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login"
+    },
+    {
+      "field": "username",
+      "value": "${username}"
+    },
+    {
+      "field": "password",
+      "value": "${password}"
+    }
+  ],
+  "dataset_row_proposal": [
+    {
+      "parameter": "username",
+      "value": "Admin"
+    },
+    {
+      "parameter": "password",
+      "value": "admin123"
+    }
+  ],
+  "assumptions": [],
+  "open_questions": [],
+  "status": "READY_FOR_REVIEW"
+}

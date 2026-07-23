@@ -1,0 +1,26 @@
+{
+  "servers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "@playwright/mcp@latest"
+      ],
+      "type": "stdio"
+    },
+    "jira-xray-tools": {
+      "command": "node",
+      "args": [
+        "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/mcp.js"
+      ],
+      "env": {
+        "JIRA_BASE_URL": "https://aimtesting.atlassian.net",
+        "JIRA_EMAIL": "anas.youssoufi@gmail.com",
+        "JIRA_API_TOKEN": "REDACTED_JIRA_API_TOKEN",
+        "JIRA_PROJECT_KEY": "AIM",
+        "XRAY_CLIENT_ID": "REDACTED_XRAY_CLIENT_ID",
+        "XRAY_CLIENT_SECRET": "REDACTED_XRAY_CLIENT_SECRET"
+      }
+    }
+  },
+  "inputs": []
+}
