@@ -1,0 +1,10 @@
+◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+{
+  "command": "get-test-run",
+  "testExecutionId": "10872",
+  "testId": "AIM-253",
+  "run": {
+    "id": "6a622e069b4ae959f2332ef3",
+    "status": "TO DO"
+  }
+}

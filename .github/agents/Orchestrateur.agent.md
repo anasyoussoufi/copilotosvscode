@@ -108,6 +108,8 @@ Il peut être déclenché seul (si le ticket Xray existe déjà) ou en continuat
 - Si la phase 3 retourne `BLOCKED`, stopper et demander validation humaine avant retry.
 - Tu transmets explicitement `issueKey` ET `xrayArtifactPath` à l'Automation Developer (ne pas le laisser les déduire seul).
 - Tu exiges que l'Automation Developer retourne aussi `testExecutionKey` et la preuve de présence des pièces jointes.
+- Pour le workflow Playwright/Xray, tu exiges explicitement la vérification des deux cibles: Test Run Xray et issue Jira du Test Execution.
+- Si l'utilisateur veut réutiliser un Test Execution existant, tu le fais préciser; sinon, le workflow nominal crée un nouveau Test Execution.
 
 #### Validation humaine obligatoire
 

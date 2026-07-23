@@ -1,6 +1,6 @@
 {
   "operation": "publish_xray_artifact",
-  "artifactPath": ".agent-tmp/xray-test-login-saucedemo-20260723T112348Z.json",
+  "artifactPath": ".agent-tmp/xray-test-login-saucedemo.json",
   "sourceOperation": "create_xray_test",
   "goldenReference": ".github/agents/examples/xray-create-test-golden.json",
   "descriptionTemplate": "simple-3-lines",

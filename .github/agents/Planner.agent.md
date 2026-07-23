@@ -31,7 +31,8 @@ Contraintes spécifiques :
 - Si la demande concerne Xray/Jira, tu prévois explicitement artefact `.agent-tmp` puis publication par Publisher [file:4][file:7].
 - Si la demande concerne createxraytest, tu imposes le handoff QA -> Publisher avec manifeste `.agent-tmp/xray-publish-ready-<slug>.json` [file:4][file:7].
 - Si la demande concerne des preuves d’exécution, tu imposes le manifeste `.agent-tmp/execution-evidence-<slug>.json` [file:4][file:7].
-
+- Si la demande vise l’étape Playwright/Xray de publication, tu distingues explicitement Test Run Xray et issue Jira du Test Execution comme deux cibles de vérification.
+- Tu fais préciser si l’utilisateur veut réutiliser un Test Execution existant ou en créer un nouveau; sans cela, le workflow nominal crée un nouveau Test Execution.
 ### Règles spécifiques createxraytest
 
 Pour toute demande de création de test Xray :

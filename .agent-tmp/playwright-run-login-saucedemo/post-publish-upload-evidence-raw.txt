@@ -1,0 +1,51 @@
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+{
+  "command": "upload-evidence",
+  "testRunId": "6a622e069b4ae959f2332ef3",
+  "files": [
+    "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-1-ouvrir-la-page-de-connexion-saucedemo.png",
+    "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-2-saisir-le-nom-d-utilisateur.png",
+    "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-3-saisir-le-mot-de-passe.png",
+    "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-4-cliquer-sur-le-bouton-login.png",
+    "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-5-verifier-l-acces-a-la-page-inventaire.png",
+    "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-summary.html",
+    "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-manifest.json"
+  ],
+  "uploaded": [
+    {
+      "id": "step-1-ouvrir-la-page-de-connexion-saucedemo.png",
+      "filename": "step-1-ouvrir-la-page-de-connexion-saucedemo.png",
+      "fileSize": 30499
+    },
+    {
+      "id": "step-2-saisir-le-nom-d-utilisateur.png",
+      "filename": "step-2-saisir-le-nom-d-utilisateur.png",
+      "fileSize": 31038
+    },
+    {
+      "id": "step-3-saisir-le-mot-de-passe.png",
+      "filename": "step-3-saisir-le-mot-de-passe.png",
+      "fileSize": 30118
+    },
+    {
+      "id": "step-4-cliquer-sur-le-bouton-login.png",
+      "filename": "step-4-cliquer-sur-le-bouton-login.png",
+      "fileSize": 331109
+    },
+    {
+      "id": "step-5-verifier-l-acces-a-la-page-inventaire.png",
+      "filename": "step-5-verifier-l-acces-a-la-page-inventaire.png",
+      "fileSize": 331109
+    },
+    {
+      "id": "run-summary.html",
+      "filename": "run-summary.html",
+      "fileSize": 1695
+    },
+    {
+      "id": "run-manifest.json",
+      "filename": "run-manifest.json",
+      "fileSize": 2107
+    }
+  ]
+}

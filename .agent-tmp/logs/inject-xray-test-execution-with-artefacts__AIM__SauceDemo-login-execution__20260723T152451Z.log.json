@@ -1,0 +1,193 @@
+{
+  "startedAt": "2026-07-23T15:24:51.934Z",
+  "script": "inject-xray-test-exection-with-artefacts.js",
+  "context": {
+    "project": "AIM",
+    "summary": "SauceDemo login execution",
+    "testIds": [
+      "AIM-253"
+    ],
+    "files": [
+      "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-1-ouvrir-la-page-de-connexion-saucedemo.png",
+      "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-2-saisir-le-nom-d-utilisateur.png",
+      "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-3-saisir-le-mot-de-passe.png",
+      "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-4-cliquer-sur-le-bouton-login.png",
+      "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-5-verifier-l-acces-a-la-page-inventaire.png",
+      "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-summary.html",
+      "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-manifest.json"
+    ],
+    "linkIssue": "AIM-253",
+    "manifestOut": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-manifest-login-saucedemo.json",
+    "maxAttempts": 12,
+    "delayMs": 3000
+  },
+  "events": [
+    {
+      "at": "2026-07-23T15:24:51.935Z",
+      "type": "input_resolved",
+      "payload": {
+        "project": "AIM",
+        "summary": "SauceDemo login execution",
+        "testIds": [
+          "AIM-253"
+        ],
+        "files": [
+          {
+            "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-1-ouvrir-la-page-de-connexion-saucedemo.png",
+            "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-1-ouvrir-la-page-de-connexion-saucedemo.png",
+            "exists": true,
+            "size": 30499
+          },
+          {
+            "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-2-saisir-le-nom-d-utilisateur.png",
+            "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-2-saisir-le-nom-d-utilisateur.png",
+            "exists": true,
+            "size": 31038
+          },
+          {
+            "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-3-saisir-le-mot-de-passe.png",
+            "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-3-saisir-le-mot-de-passe.png",
+            "exists": true,
+            "size": 30118
+          },
+          {
+            "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-4-cliquer-sur-le-bouton-login.png",
+            "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-4-cliquer-sur-le-bouton-login.png",
+            "exists": true,
+            "size": 331109
+          },
+          {
+            "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-5-verifier-l-acces-a-la-page-inventaire.png",
+            "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-5-verifier-l-acces-a-la-page-inventaire.png",
+            "exists": true,
+            "size": 331109
+          },
+          {
+            "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-summary.html",
+            "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-summary.html",
+            "exists": true,
+            "size": 1695
+          },
+          {
+            "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-manifest.json",
+            "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-manifest.json",
+            "exists": true,
+            "size": 2107
+          }
+        ],
+        "linkIssue": "AIM-253",
+        "manifestOut": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-manifest-login-saucedemo.json",
+        "maxAttempts": 12,
+        "delayMs": 3000
+      }
+    },
+    {
+      "at": "2026-07-23T15:24:51.935Z",
+      "type": "cli_invocation",
+      "payload": {
+        "label": "create_test_execution",
+        "command": [
+          "node",
+          "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/cli.js",
+          "create-test-execution",
+          "--summary",
+          "SauceDemo login execution",
+          "--project",
+          "AIM"
+        ]
+      }
+    },
+    {
+      "at": "2026-07-23T15:24:53.119Z",
+      "type": "cli_result",
+      "payload": {
+        "label": "create_test_execution",
+        "command": [
+          "node",
+          "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/cli.js",
+          "create-test-execution",
+          "--summary",
+          "SauceDemo login execution",
+          "--project",
+          "AIM"
+        ],
+        "exitCode": 0,
+        "signal": null,
+        "stdout": "◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }\n{\n  \"command\": \"create-test-execution\",\n  \"testExecution\": {\n    \"id\": \"10873\",\n    \"key\": \"AIM-255\",\n    \"self\": \"https://aimtesting.atlassian.net/rest/api/3/issue/10873\"\n  }\n}\n",
+        "stderr": "",
+        "parsedJson": null
+      }
+    }
+  ],
+  "finishedAt": "2026-07-23T15:24:53.119Z",
+  "status": "error",
+  "result": {
+    "ok": false,
+    "reason": "create_test_execution_failed",
+    "result": {
+      "results": {
+        "cli": {
+          "create_test_execution": {
+            "ok": true,
+            "exitCode": 0,
+            "stdout": "◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }\n{\n  \"command\": \"create-test-execution\",\n  \"testExecution\": {\n    \"id\": \"10873\",\n    \"key\": \"AIM-255\",\n    \"self\": \"https://aimtesting.atlassian.net/rest/api/3/issue/10873\"\n  }\n}\n",
+            "stderr": "",
+            "parsed": null
+          }
+        },
+        "steps": [],
+        "timestamp": "2026-07-23T15:24:51.935Z",
+        "project": "AIM",
+        "summary": "SauceDemo login execution",
+        "testIds": [
+          "AIM-253"
+        ],
+        "files": [
+          {
+            "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-1-ouvrir-la-page-de-connexion-saucedemo.png",
+            "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-1-ouvrir-la-page-de-connexion-saucedemo.png",
+            "exists": true,
+            "size": 30499
+          },
+          {
+            "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-2-saisir-le-nom-d-utilisateur.png",
+            "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-2-saisir-le-nom-d-utilisateur.png",
+            "exists": true,
+            "size": 31038
+          },
+          {
+            "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-3-saisir-le-mot-de-passe.png",
+            "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-3-saisir-le-mot-de-passe.png",
+            "exists": true,
+            "size": 30118
+          },
+          {
+            "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-4-cliquer-sur-le-bouton-login.png",
+            "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-4-cliquer-sur-le-bouton-login.png",
+            "exists": true,
+            "size": 331109
+          },
+          {
+            "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-5-verifier-l-acces-a-la-page-inventaire.png",
+            "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-5-verifier-l-acces-a-la-page-inventaire.png",
+            "exists": true,
+            "size": 331109
+          },
+          {
+            "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-summary.html",
+            "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-summary.html",
+            "exists": true,
+            "size": 1695
+          },
+          {
+            "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-manifest.json",
+            "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-manifest.json",
+            "exists": true,
+            "size": 2107
+          }
+        ]
+      },
+      "logPath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/logs/inject-xray-test-execution-with-artefacts__AIM__SauceDemo-login-execution__20260723T152451Z.log.json"
+    }
+  }
+}

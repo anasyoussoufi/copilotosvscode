@@ -1,0 +1,14 @@
+{
+  "testRunId": "6a622e069b4ae959f2332ef3",
+  "attachments_count": 7,
+  "uploaded_filenames": [
+    "step-1-ouvrir-la-page-de-connexion-saucedemo.png",
+    "step-2-saisir-le-nom-d-utilisateur.png",
+    "step-3-saisir-le-mot-de-passe.png",
+    "step-4-cliquer-sur-le-bouton-login.png",
+    "step-5-verifier-l-acces-a-la-page-inventaire.png",
+    "run-summary.html",
+    "run-manifest.json"
+  ],
+  "rawProofPath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/post-publish-upload-evidence-raw.txt"
+}

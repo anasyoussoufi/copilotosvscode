@@ -1,0 +1,925 @@
+{
+  "startedAt": "2026-07-23T16:05:16.117Z",
+  "script": "inject-xray-test-exection-with-artefacts.js",
+  "context": {
+    "project": "AIM",
+    "summary": "SauceDemo login execution",
+    "testIds": [
+      "AIM-253"
+    ],
+    "files": [
+      "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-1-ouvrir-la-page-de-connexion-saucedemo.png",
+      "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-2-saisir-le-nom-d-utilisateur.png",
+      "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-3-saisir-le-mot-de-passe.png",
+      "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-4-cliquer-sur-le-bouton-login.png",
+      "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-5-verifier-l-acces-a-la-page-inventaire.png",
+      "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-summary.html",
+      "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-manifest.json"
+    ],
+    "linkIssue": "AIM-253",
+    "manifestOut": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-manifest-login-saucedemo.json",
+    "maxAttempts": 12,
+    "delayMs": 3000
+  },
+  "events": [
+    {
+      "at": "2026-07-23T16:05:16.117Z",
+      "type": "input_resolved",
+      "payload": {
+        "project": "AIM",
+        "summary": "SauceDemo login execution",
+        "testIds": [
+          "AIM-253"
+        ],
+        "files": [
+          {
+            "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-1-ouvrir-la-page-de-connexion-saucedemo.png",
+            "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-1-ouvrir-la-page-de-connexion-saucedemo.png",
+            "exists": true,
+            "size": 30499
+          },
+          {
+            "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-2-saisir-le-nom-d-utilisateur.png",
+            "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-2-saisir-le-nom-d-utilisateur.png",
+            "exists": true,
+            "size": 31038
+          },
+          {
+            "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-3-saisir-le-mot-de-passe.png",
+            "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-3-saisir-le-mot-de-passe.png",
+            "exists": true,
+            "size": 30118
+          },
+          {
+            "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-4-cliquer-sur-le-bouton-login.png",
+            "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-4-cliquer-sur-le-bouton-login.png",
+            "exists": true,
+            "size": 331109
+          },
+          {
+            "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-5-verifier-l-acces-a-la-page-inventaire.png",
+            "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-5-verifier-l-acces-a-la-page-inventaire.png",
+            "exists": true,
+            "size": 331109
+          },
+          {
+            "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-summary.html",
+            "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-summary.html",
+            "exists": true,
+            "size": 1695
+          },
+          {
+            "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-manifest.json",
+            "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-manifest.json",
+            "exists": true,
+            "size": 2107
+          }
+        ],
+        "linkIssue": "AIM-253",
+        "manifestOut": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-manifest-login-saucedemo.json",
+        "maxAttempts": 12,
+        "delayMs": 3000
+      }
+    },
+    {
+      "at": "2026-07-23T16:05:16.118Z",
+      "type": "runtime_env_validation",
+      "payload": {
+        "requiredKeys": [
+          "JIRA_BASE_URL",
+          "JIRA_EMAIL",
+          "JIRA_API_TOKEN",
+          "JIRA_PROJECT_KEY",
+          "XRAY_CLIENT_ID",
+          "XRAY_CLIENT_SECRET"
+        ],
+        "presentKeys": [
+          "JIRA_BASE_URL",
+          "JIRA_EMAIL",
+          "JIRA_API_TOKEN",
+          "JIRA_PROJECT_KEY",
+          "XRAY_CLIENT_ID",
+          "XRAY_CLIENT_SECRET"
+        ],
+        "missingKeys": [],
+        "source": "process.env + mcp.servers[\"jira-xray-tools\"].env"
+      }
+    },
+    {
+      "at": "2026-07-23T16:05:16.118Z",
+      "type": "cli_invocation",
+      "payload": {
+        "label": "create_test_execution",
+        "command": [
+          "node",
+          "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/cli.js",
+          "create-test-execution",
+          "--summary",
+          "SauceDemo login execution",
+          "--project",
+          "AIM"
+        ]
+      }
+    },
+    {
+      "at": "2026-07-23T16:05:17.209Z",
+      "type": "cli_result",
+      "payload": {
+        "label": "create_test_execution",
+        "command": [
+          "node",
+          "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/cli.js",
+          "create-test-execution",
+          "--summary",
+          "SauceDemo login execution",
+          "--project",
+          "AIM"
+        ],
+        "exitCode": 0,
+        "signal": null,
+        "stdout": "◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]\n{\n  \"command\": \"create-test-execution\",\n  \"testExecution\": {\n    \"id\": \"10875\",\n    \"key\": \"AIM-257\",\n    \"self\": \"https://aimtesting.atlassian.net/rest/api/3/issue/10875\"\n  }\n}\n",
+        "stderr": "",
+        "parsedJson": {
+          "command": "create-test-execution",
+          "testExecution": {
+            "id": "10875",
+            "key": "AIM-257",
+            "self": "https://aimtesting.atlassian.net/rest/api/3/issue/10875"
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-07-23T16:05:17.210Z",
+      "type": "cli_invocation",
+      "payload": {
+        "label": "link_issue",
+        "command": [
+          "node",
+          "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/cli.js",
+          "link-issue",
+          "--test-exec-key",
+          "AIM-257",
+          "--issue-key",
+          "AIM-253"
+        ]
+      }
+    },
+    {
+      "at": "2026-07-23T16:05:17.868Z",
+      "type": "cli_result",
+      "payload": {
+        "label": "link_issue",
+        "command": [
+          "node",
+          "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/cli.js",
+          "link-issue",
+          "--test-exec-key",
+          "AIM-257",
+          "--issue-key",
+          "AIM-253"
+        ],
+        "exitCode": 0,
+        "signal": null,
+        "stdout": "◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }\n{\n  \"command\": \"link-issue\",\n  \"ok\": true,\n  \"testExecutionKey\": \"AIM-257\",\n  \"issueKey\": \"AIM-253\",\n  \"linkType\": \"Test\"\n}\n",
+        "stderr": "",
+        "parsedJson": null
+      }
+    },
+    {
+      "at": "2026-07-23T16:05:17.869Z",
+      "type": "cli_invocation",
+      "payload": {
+        "label": "add_tests",
+        "command": [
+          "node",
+          "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/cli.js",
+          "add-tests",
+          "--test-exec-id",
+          "10875",
+          "--test-ids",
+          "AIM-253"
+        ]
+      }
+    },
+    {
+      "at": "2026-07-23T16:05:20.686Z",
+      "type": "cli_result",
+      "payload": {
+        "label": "add_tests",
+        "command": [
+          "node",
+          "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/cli.js",
+          "add-tests",
+          "--test-exec-id",
+          "10875",
+          "--test-ids",
+          "AIM-253"
+        ],
+        "exitCode": 0,
+        "signal": null,
+        "stdout": "◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }\n{\n  \"command\": \"add-tests\",\n  \"ok\": true,\n  \"testExecutionId\": \"10875\",\n  \"testIds\": [\n    \"AIM-253\"\n  ]\n}\n",
+        "stderr": "",
+        "parsedJson": null
+      }
+    },
+    {
+      "at": "2026-07-23T16:05:20.687Z",
+      "type": "cli_invocation",
+      "payload": {
+        "label": "get_test_run_attempt_1",
+        "command": [
+          "node",
+          "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/cli.js",
+          "get-test-run",
+          "--test-exec-id",
+          "10875",
+          "--test-id",
+          "AIM-253"
+        ]
+      }
+    },
+    {
+      "at": "2026-07-23T16:05:22.953Z",
+      "type": "cli_result",
+      "payload": {
+        "label": "get_test_run_attempt_1",
+        "command": [
+          "node",
+          "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/cli.js",
+          "get-test-run",
+          "--test-exec-id",
+          "10875",
+          "--test-id",
+          "AIM-253"
+        ],
+        "exitCode": 0,
+        "signal": null,
+        "stdout": "◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }\n{\n  \"command\": \"get-test-run\",\n  \"testExecutionId\": \"10875\",\n  \"testId\": \"AIM-253\",\n  \"run\": {\n    \"id\": \"6a623bc09b4ae959f23368e7\",\n    \"status\": \"TO DO\"\n  }\n}\n",
+        "stderr": "",
+        "parsedJson": null
+      }
+    },
+    {
+      "at": "2026-07-23T16:05:25.955Z",
+      "type": "cli_invocation",
+      "payload": {
+        "label": "get_test_run_attempt_2",
+        "command": [
+          "node",
+          "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/cli.js",
+          "get-test-run",
+          "--test-exec-id",
+          "10875",
+          "--test-id",
+          "AIM-253"
+        ]
+      }
+    },
+    {
+      "at": "2026-07-23T16:05:28.497Z",
+      "type": "cli_result",
+      "payload": {
+        "label": "get_test_run_attempt_2",
+        "command": [
+          "node",
+          "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/cli.js",
+          "get-test-run",
+          "--test-exec-id",
+          "10875",
+          "--test-id",
+          "AIM-253"
+        ],
+        "exitCode": 0,
+        "signal": null,
+        "stdout": "◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }\n{\n  \"command\": \"get-test-run\",\n  \"testExecutionId\": \"10875\",\n  \"testId\": \"AIM-253\",\n  \"run\": {\n    \"id\": \"6a623bc09b4ae959f23368e7\",\n    \"status\": \"TO DO\"\n  }\n}\n",
+        "stderr": "",
+        "parsedJson": null
+      }
+    },
+    {
+      "at": "2026-07-23T16:05:31.499Z",
+      "type": "cli_invocation",
+      "payload": {
+        "label": "get_test_run_attempt_3",
+        "command": [
+          "node",
+          "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/cli.js",
+          "get-test-run",
+          "--test-exec-id",
+          "10875",
+          "--test-id",
+          "AIM-253"
+        ]
+      }
+    },
+    {
+      "at": "2026-07-23T16:05:34.532Z",
+      "type": "cli_result",
+      "payload": {
+        "label": "get_test_run_attempt_3",
+        "command": [
+          "node",
+          "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/cli.js",
+          "get-test-run",
+          "--test-exec-id",
+          "10875",
+          "--test-id",
+          "AIM-253"
+        ],
+        "exitCode": 0,
+        "signal": null,
+        "stdout": "◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]\n{\n  \"command\": \"get-test-run\",\n  \"testExecutionId\": \"10875\",\n  \"testId\": \"AIM-253\",\n  \"run\": {\n    \"id\": \"6a623bc09b4ae959f23368e7\",\n    \"status\": \"TO DO\"\n  }\n}\n",
+        "stderr": "",
+        "parsedJson": {
+          "command": "get-test-run",
+          "testExecutionId": "10875",
+          "testId": "AIM-253",
+          "run": {
+            "id": "6a623bc09b4ae959f23368e7",
+            "status": "TO DO"
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-07-23T16:05:34.533Z",
+      "type": "test_run_resolved",
+      "payload": {
+        "attempt": 3,
+        "probeTestId": "AIM-253",
+        "testExecutionId": "10875",
+        "runId": "6a623bc09b4ae959f23368e7"
+      }
+    },
+    {
+      "at": "2026-07-23T16:05:34.534Z",
+      "type": "cli_invocation",
+      "payload": {
+        "label": "upload_evidence",
+        "command": [
+          "node",
+          "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/cli.js",
+          "upload-evidence",
+          "--test-run-id",
+          "6a623bc09b4ae959f23368e7",
+          "--files",
+          "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-1-ouvrir-la-page-de-connexion-saucedemo.png,/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-2-saisir-le-nom-d-utilisateur.png,/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-3-saisir-le-mot-de-passe.png,/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-4-cliquer-sur-le-bouton-login.png,/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-5-verifier-l-acces-a-la-page-inventaire.png,/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-summary.html,/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-manifest.json"
+        ]
+      }
+    },
+    {
+      "at": "2026-07-23T16:05:47.326Z",
+      "type": "cli_result",
+      "payload": {
+        "label": "upload_evidence",
+        "command": [
+          "node",
+          "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/cli.js",
+          "upload-evidence",
+          "--test-run-id",
+          "6a623bc09b4ae959f23368e7",
+          "--files",
+          "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-1-ouvrir-la-page-de-connexion-saucedemo.png,/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-2-saisir-le-nom-d-utilisateur.png,/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-3-saisir-le-mot-de-passe.png,/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-4-cliquer-sur-le-bouton-login.png,/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-5-verifier-l-acces-a-la-page-inventaire.png,/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-summary.html,/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-manifest.json"
+        ],
+        "exitCode": 0,
+        "signal": null,
+        "stdout": "◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }\n{\n  \"command\": \"upload-evidence\",\n  \"testRunId\": \"6a623bc09b4ae959f23368e7\",\n  \"files\": [\n    \"/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-1-ouvrir-la-page-de-connexion-saucedemo.png\",\n    \"/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-2-saisir-le-nom-d-utilisateur.png\",\n    \"/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-3-saisir-le-mot-de-passe.png\",\n    \"/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-4-cliquer-sur-le-bouton-login.png\",\n    \"/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-5-verifier-l-acces-a-la-page-inventaire.png\",\n    \"/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-summary.html\",\n    \"/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-manifest.json\"\n  ],\n  \"uploaded\": [\n    {\n      \"id\": \"step-1-ouvrir-la-page-de-connexion-saucedemo.png\",\n      \"filename\": \"step-1-ouvrir-la-page-de-connexion-saucedemo.png\",\n      \"fileSize\": 30499\n    },\n    {\n      \"id\": \"step-2-saisir-le-nom-d-utilisateur.png\",\n      \"filename\": \"step-2-saisir-le-nom-d-utilisateur.png\",\n      \"fileSize\": 31038\n    },\n    {\n      \"id\": \"step-3-saisir-le-mot-de-passe.png\",\n      \"filename\": \"step-3-saisir-le-mot-de-passe.png\",\n      \"fileSize\": 30118\n    },\n    {\n      \"id\": \"step-4-cliquer-sur-le-bouton-login.png\",\n      \"filename\": \"step-4-cliquer-sur-le-bouton-login.png\",\n      \"fileSize\": 331109\n    },\n    {\n      \"id\": \"step-5-verifier-l-acces-a-la-page-inventaire.png\",\n      \"filename\": \"step-5-verifier-l-acces-a-la-page-inventaire.png\",\n      \"fileSize\": 331109\n    },\n    {\n      \"id\": \"run-summary.html\",\n      \"filename\": \"run-summary.html\",\n      \"fileSize\": 1695\n    },\n    {\n      \"id\": \"run-manifest.json\",\n      \"filename\": \"run-manifest.json\",\n      \"fileSize\": 2107\n    }\n  ]\n}\n",
+        "stderr": "",
+        "parsedJson": null
+      }
+    },
+    {
+      "at": "2026-07-23T16:05:47.329Z",
+      "type": "jira_issue_attachment_request",
+      "payload": {
+        "issueKey": "AIM-257",
+        "fileCount": 7,
+        "files": [
+          "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-1-ouvrir-la-page-de-connexion-saucedemo.png",
+          "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-2-saisir-le-nom-d-utilisateur.png",
+          "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-3-saisir-le-mot-de-passe.png",
+          "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-4-cliquer-sur-le-bouton-login.png",
+          "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-5-verifier-l-acces-a-la-page-inventaire.png",
+          "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-summary.html",
+          "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-manifest.json"
+        ]
+      }
+    },
+    {
+      "at": "2026-07-23T16:05:50.687Z",
+      "type": "jira_issue_attachment_response",
+      "payload": {
+        "issueKey": "AIM-257",
+        "status": 200,
+        "uploaded": [
+          {
+            "self": "https://aimtesting.atlassian.net/rest/api/3/attachment/10144",
+            "id": "10144",
+            "filename": "step-1-ouvrir-la-page-de-connexion-saucedemo.png",
+            "author": {
+              "self": "https://aimtesting.atlassian.net/rest/api/3/user?accountId=70121%3A7ecc74b0-00c0-4495-899e-9dc93dcdb82d",
+              "accountId": "70121:7ecc74b0-00c0-4495-899e-9dc93dcdb82d",
+              "emailAddress": "anas.youssoufi@gmail.com",
+              "avatarUrls": {
+                "48x48": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+                "24x24": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+                "16x16": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+                "32x32": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png"
+              },
+              "displayName": "Anas EL YOUSSOUFI",
+              "active": true,
+              "timeZone": "Europe/Paris",
+              "accountType": "atlassian"
+            },
+            "created": "2026-07-23T18:05:48.116+0200",
+            "size": 30499,
+            "mimeType": "image/png",
+            "content": "https://aimtesting.atlassian.net/rest/api/3/attachment/content/10144",
+            "thumbnail": "https://aimtesting.atlassian.net/rest/api/3/attachment/thumbnail/10144"
+          },
+          {
+            "self": "https://aimtesting.atlassian.net/rest/api/3/attachment/10145",
+            "id": "10145",
+            "filename": "step-2-saisir-le-nom-d-utilisateur.png",
+            "author": {
+              "self": "https://aimtesting.atlassian.net/rest/api/3/user?accountId=70121%3A7ecc74b0-00c0-4495-899e-9dc93dcdb82d",
+              "accountId": "70121:7ecc74b0-00c0-4495-899e-9dc93dcdb82d",
+              "emailAddress": "anas.youssoufi@gmail.com",
+              "avatarUrls": {
+                "48x48": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+                "24x24": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+                "16x16": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+                "32x32": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png"
+              },
+              "displayName": "Anas EL YOUSSOUFI",
+              "active": true,
+              "timeZone": "Europe/Paris",
+              "accountType": "atlassian"
+            },
+            "created": "2026-07-23T18:05:48.535+0200",
+            "size": 31038,
+            "mimeType": "image/png",
+            "content": "https://aimtesting.atlassian.net/rest/api/3/attachment/content/10145",
+            "thumbnail": "https://aimtesting.atlassian.net/rest/api/3/attachment/thumbnail/10145"
+          },
+          {
+            "self": "https://aimtesting.atlassian.net/rest/api/3/attachment/10146",
+            "id": "10146",
+            "filename": "step-3-saisir-le-mot-de-passe.png",
+            "author": {
+              "self": "https://aimtesting.atlassian.net/rest/api/3/user?accountId=70121%3A7ecc74b0-00c0-4495-899e-9dc93dcdb82d",
+              "accountId": "70121:7ecc74b0-00c0-4495-899e-9dc93dcdb82d",
+              "emailAddress": "anas.youssoufi@gmail.com",
+              "avatarUrls": {
+                "48x48": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+                "24x24": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+                "16x16": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+                "32x32": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png"
+              },
+              "displayName": "Anas EL YOUSSOUFI",
+              "active": true,
+              "timeZone": "Europe/Paris",
+              "accountType": "atlassian"
+            },
+            "created": "2026-07-23T18:05:48.884+0200",
+            "size": 30118,
+            "mimeType": "image/png",
+            "content": "https://aimtesting.atlassian.net/rest/api/3/attachment/content/10146",
+            "thumbnail": "https://aimtesting.atlassian.net/rest/api/3/attachment/thumbnail/10146"
+          },
+          {
+            "self": "https://aimtesting.atlassian.net/rest/api/3/attachment/10147",
+            "id": "10147",
+            "filename": "step-4-cliquer-sur-le-bouton-login.png",
+            "author": {
+              "self": "https://aimtesting.atlassian.net/rest/api/3/user?accountId=70121%3A7ecc74b0-00c0-4495-899e-9dc93dcdb82d",
+              "accountId": "70121:7ecc74b0-00c0-4495-899e-9dc93dcdb82d",
+              "emailAddress": "anas.youssoufi@gmail.com",
+              "avatarUrls": {
+                "48x48": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+                "24x24": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+                "16x16": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+                "32x32": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png"
+              },
+              "displayName": "Anas EL YOUSSOUFI",
+              "active": true,
+              "timeZone": "Europe/Paris",
+              "accountType": "atlassian"
+            },
+            "created": "2026-07-23T18:05:49.202+0200",
+            "size": 331109,
+            "mimeType": "image/png",
+            "content": "https://aimtesting.atlassian.net/rest/api/3/attachment/content/10147",
+            "thumbnail": "https://aimtesting.atlassian.net/rest/api/3/attachment/thumbnail/10147"
+          },
+          {
+            "self": "https://aimtesting.atlassian.net/rest/api/3/attachment/10148",
+            "id": "10148",
+            "filename": "step-5-verifier-l-acces-a-la-page-inventaire.png",
+            "author": {
+              "self": "https://aimtesting.atlassian.net/rest/api/3/user?accountId=70121%3A7ecc74b0-00c0-4495-899e-9dc93dcdb82d",
+              "accountId": "70121:7ecc74b0-00c0-4495-899e-9dc93dcdb82d",
+              "emailAddress": "anas.youssoufi@gmail.com",
+              "avatarUrls": {
+                "48x48": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+                "24x24": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+                "16x16": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+                "32x32": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png"
+              },
+              "displayName": "Anas EL YOUSSOUFI",
+              "active": true,
+              "timeZone": "Europe/Paris",
+              "accountType": "atlassian"
+            },
+            "created": "2026-07-23T18:05:49.539+0200",
+            "size": 331109,
+            "mimeType": "image/png",
+            "content": "https://aimtesting.atlassian.net/rest/api/3/attachment/content/10148",
+            "thumbnail": "https://aimtesting.atlassian.net/rest/api/3/attachment/thumbnail/10148"
+          },
+          {
+            "self": "https://aimtesting.atlassian.net/rest/api/3/attachment/10149",
+            "id": "10149",
+            "filename": "run-summary.html",
+            "author": {
+              "self": "https://aimtesting.atlassian.net/rest/api/3/user?accountId=70121%3A7ecc74b0-00c0-4495-899e-9dc93dcdb82d",
+              "accountId": "70121:7ecc74b0-00c0-4495-899e-9dc93dcdb82d",
+              "emailAddress": "anas.youssoufi@gmail.com",
+              "avatarUrls": {
+                "48x48": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+                "24x24": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+                "16x16": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+                "32x32": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png"
+              },
+              "displayName": "Anas EL YOUSSOUFI",
+              "active": true,
+              "timeZone": "Europe/Paris",
+              "accountType": "atlassian"
+            },
+            "created": "2026-07-23T18:05:49.906+0200",
+            "size": 1695,
+            "mimeType": "text/html",
+            "content": "https://aimtesting.atlassian.net/rest/api/3/attachment/content/10149"
+          },
+          {
+            "self": "https://aimtesting.atlassian.net/rest/api/3/attachment/10150",
+            "id": "10150",
+            "filename": "run-manifest.json",
+            "author": {
+              "self": "https://aimtesting.atlassian.net/rest/api/3/user?accountId=70121%3A7ecc74b0-00c0-4495-899e-9dc93dcdb82d",
+              "accountId": "70121:7ecc74b0-00c0-4495-899e-9dc93dcdb82d",
+              "emailAddress": "anas.youssoufi@gmail.com",
+              "avatarUrls": {
+                "48x48": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+                "24x24": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+                "16x16": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+                "32x32": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png"
+              },
+              "displayName": "Anas EL YOUSSOUFI",
+              "active": true,
+              "timeZone": "Europe/Paris",
+              "accountType": "atlassian"
+            },
+            "created": "2026-07-23T18:05:50.239+0200",
+            "size": 2107,
+            "mimeType": "application/json",
+            "content": "https://aimtesting.atlassian.net/rest/api/3/attachment/content/10150"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-07-23T16:05:50.922Z",
+      "type": "jira_issue_attachment_verification",
+      "payload": {
+        "issueKey": "AIM-257",
+        "attachmentCount": 7,
+        "filenames": [
+          "run-manifest.json",
+          "run-summary.html",
+          "step-1-ouvrir-la-page-de-connexion-saucedemo.png",
+          "step-2-saisir-le-nom-d-utilisateur.png",
+          "step-3-saisir-le-mot-de-passe.png",
+          "step-4-cliquer-sur-le-bouton-login.png",
+          "step-5-verifier-l-acces-a-la-page-inventaire.png"
+        ]
+      }
+    }
+  ],
+  "finishedAt": "2026-07-23T16:05:50.925Z",
+  "status": "success",
+  "result": {
+    "ok": true,
+    "reason": null,
+    "result": {
+      "cli": {
+        "create_test_execution": {
+          "ok": true,
+          "exitCode": 0,
+          "stdout": "◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]\n{\n  \"command\": \"create-test-execution\",\n  \"testExecution\": {\n    \"id\": \"10875\",\n    \"key\": \"AIM-257\",\n    \"self\": \"https://aimtesting.atlassian.net/rest/api/3/issue/10875\"\n  }\n}\n",
+          "stderr": "",
+          "parsed": {
+            "command": "create-test-execution",
+            "testExecution": {
+              "id": "10875",
+              "key": "AIM-257",
+              "self": "https://aimtesting.atlassian.net/rest/api/3/issue/10875"
+            }
+          }
+        },
+        "link_issue": {
+          "ok": true,
+          "exitCode": 0,
+          "stdout": "◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }\n{\n  \"command\": \"link-issue\",\n  \"ok\": true,\n  \"testExecutionKey\": \"AIM-257\",\n  \"issueKey\": \"AIM-253\",\n  \"linkType\": \"Test\"\n}\n",
+          "stderr": "",
+          "parsed": null
+        },
+        "add_tests": {
+          "ok": true,
+          "exitCode": 0,
+          "stdout": "◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }\n{\n  \"command\": \"add-tests\",\n  \"ok\": true,\n  \"testExecutionId\": \"10875\",\n  \"testIds\": [\n    \"AIM-253\"\n  ]\n}\n",
+          "stderr": "",
+          "parsed": null
+        },
+        "get_test_run_attempt_1": {
+          "ok": true,
+          "exitCode": 0,
+          "stdout": "◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }\n{\n  \"command\": \"get-test-run\",\n  \"testExecutionId\": \"10875\",\n  \"testId\": \"AIM-253\",\n  \"run\": {\n    \"id\": \"6a623bc09b4ae959f23368e7\",\n    \"status\": \"TO DO\"\n  }\n}\n",
+          "stderr": "",
+          "parsed": null
+        },
+        "get_test_run_attempt_2": {
+          "ok": true,
+          "exitCode": 0,
+          "stdout": "◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }\n{\n  \"command\": \"get-test-run\",\n  \"testExecutionId\": \"10875\",\n  \"testId\": \"AIM-253\",\n  \"run\": {\n    \"id\": \"6a623bc09b4ae959f23368e7\",\n    \"status\": \"TO DO\"\n  }\n}\n",
+          "stderr": "",
+          "parsed": null
+        },
+        "get_test_run_attempt_3": {
+          "ok": true,
+          "exitCode": 0,
+          "stdout": "◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]\n{\n  \"command\": \"get-test-run\",\n  \"testExecutionId\": \"10875\",\n  \"testId\": \"AIM-253\",\n  \"run\": {\n    \"id\": \"6a623bc09b4ae959f23368e7\",\n    \"status\": \"TO DO\"\n  }\n}\n",
+          "stderr": "",
+          "parsed": {
+            "command": "get-test-run",
+            "testExecutionId": "10875",
+            "testId": "AIM-253",
+            "run": {
+              "id": "6a623bc09b4ae959f23368e7",
+              "status": "TO DO"
+            }
+          }
+        },
+        "upload_evidence": {
+          "ok": true,
+          "exitCode": 0,
+          "stdout": "◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }\n{\n  \"command\": \"upload-evidence\",\n  \"testRunId\": \"6a623bc09b4ae959f23368e7\",\n  \"files\": [\n    \"/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-1-ouvrir-la-page-de-connexion-saucedemo.png\",\n    \"/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-2-saisir-le-nom-d-utilisateur.png\",\n    \"/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-3-saisir-le-mot-de-passe.png\",\n    \"/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-4-cliquer-sur-le-bouton-login.png\",\n    \"/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-5-verifier-l-acces-a-la-page-inventaire.png\",\n    \"/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-summary.html\",\n    \"/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-manifest.json\"\n  ],\n  \"uploaded\": [\n    {\n      \"id\": \"step-1-ouvrir-la-page-de-connexion-saucedemo.png\",\n      \"filename\": \"step-1-ouvrir-la-page-de-connexion-saucedemo.png\",\n      \"fileSize\": 30499\n    },\n    {\n      \"id\": \"step-2-saisir-le-nom-d-utilisateur.png\",\n      \"filename\": \"step-2-saisir-le-nom-d-utilisateur.png\",\n      \"fileSize\": 31038\n    },\n    {\n      \"id\": \"step-3-saisir-le-mot-de-passe.png\",\n      \"filename\": \"step-3-saisir-le-mot-de-passe.png\",\n      \"fileSize\": 30118\n    },\n    {\n      \"id\": \"step-4-cliquer-sur-le-bouton-login.png\",\n      \"filename\": \"step-4-cliquer-sur-le-bouton-login.png\",\n      \"fileSize\": 331109\n    },\n    {\n      \"id\": \"step-5-verifier-l-acces-a-la-page-inventaire.png\",\n      \"filename\": \"step-5-verifier-l-acces-a-la-page-inventaire.png\",\n      \"fileSize\": 331109\n    },\n    {\n      \"id\": \"run-summary.html\",\n      \"filename\": \"run-summary.html\",\n      \"fileSize\": 1695\n    },\n    {\n      \"id\": \"run-manifest.json\",\n      \"filename\": \"run-manifest.json\",\n      \"fileSize\": 2107\n    }\n  ]\n}\n",
+          "stderr": "",
+          "parsed": null
+        }
+      },
+      "steps": [],
+      "timestamp": "2026-07-23T16:05:16.118Z",
+      "project": "AIM",
+      "summary": "SauceDemo login execution",
+      "testIds": [
+        "AIM-253"
+      ],
+      "files": [
+        {
+          "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-1-ouvrir-la-page-de-connexion-saucedemo.png",
+          "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-1-ouvrir-la-page-de-connexion-saucedemo.png",
+          "exists": true,
+          "size": 30499
+        },
+        {
+          "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-2-saisir-le-nom-d-utilisateur.png",
+          "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-2-saisir-le-nom-d-utilisateur.png",
+          "exists": true,
+          "size": 31038
+        },
+        {
+          "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-3-saisir-le-mot-de-passe.png",
+          "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-3-saisir-le-mot-de-passe.png",
+          "exists": true,
+          "size": 30118
+        },
+        {
+          "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-4-cliquer-sur-le-bouton-login.png",
+          "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-4-cliquer-sur-le-bouton-login.png",
+          "exists": true,
+          "size": 331109
+        },
+        {
+          "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-5-verifier-l-acces-a-la-page-inventaire.png",
+          "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-5-verifier-l-acces-a-la-page-inventaire.png",
+          "exists": true,
+          "size": 331109
+        },
+        {
+          "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-summary.html",
+          "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-summary.html",
+          "exists": true,
+          "size": 1695
+        },
+        {
+          "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-manifest.json",
+          "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-manifest.json",
+          "exists": true,
+          "size": 2107
+        }
+      ],
+      "testExecutionKey": "AIM-257",
+      "testExecutionId": "10875",
+      "testRunId": "6a623bc09b4ae959f23368e7",
+      "uploaded": null,
+      "jiraIssueAttachments": [
+        {
+          "self": "https://aimtesting.atlassian.net/rest/api/3/attachment/10144",
+          "id": "10144",
+          "filename": "step-1-ouvrir-la-page-de-connexion-saucedemo.png",
+          "author": {
+            "self": "https://aimtesting.atlassian.net/rest/api/3/user?accountId=70121%3A7ecc74b0-00c0-4495-899e-9dc93dcdb82d",
+            "accountId": "70121:7ecc74b0-00c0-4495-899e-9dc93dcdb82d",
+            "emailAddress": "anas.youssoufi@gmail.com",
+            "avatarUrls": {
+              "48x48": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+              "24x24": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+              "16x16": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+              "32x32": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png"
+            },
+            "displayName": "Anas EL YOUSSOUFI",
+            "active": true,
+            "timeZone": "Europe/Paris",
+            "accountType": "atlassian"
+          },
+          "created": "2026-07-23T18:05:48.116+0200",
+          "size": 30499,
+          "mimeType": "image/png",
+          "content": "https://aimtesting.atlassian.net/rest/api/3/attachment/content/10144",
+          "thumbnail": "https://aimtesting.atlassian.net/rest/api/3/attachment/thumbnail/10144"
+        },
+        {
+          "self": "https://aimtesting.atlassian.net/rest/api/3/attachment/10145",
+          "id": "10145",
+          "filename": "step-2-saisir-le-nom-d-utilisateur.png",
+          "author": {
+            "self": "https://aimtesting.atlassian.net/rest/api/3/user?accountId=70121%3A7ecc74b0-00c0-4495-899e-9dc93dcdb82d",
+            "accountId": "70121:7ecc74b0-00c0-4495-899e-9dc93dcdb82d",
+            "emailAddress": "anas.youssoufi@gmail.com",
+            "avatarUrls": {
+              "48x48": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+              "24x24": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+              "16x16": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+              "32x32": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png"
+            },
+            "displayName": "Anas EL YOUSSOUFI",
+            "active": true,
+            "timeZone": "Europe/Paris",
+            "accountType": "atlassian"
+          },
+          "created": "2026-07-23T18:05:48.535+0200",
+          "size": 31038,
+          "mimeType": "image/png",
+          "content": "https://aimtesting.atlassian.net/rest/api/3/attachment/content/10145",
+          "thumbnail": "https://aimtesting.atlassian.net/rest/api/3/attachment/thumbnail/10145"
+        },
+        {
+          "self": "https://aimtesting.atlassian.net/rest/api/3/attachment/10146",
+          "id": "10146",
+          "filename": "step-3-saisir-le-mot-de-passe.png",
+          "author": {
+            "self": "https://aimtesting.atlassian.net/rest/api/3/user?accountId=70121%3A7ecc74b0-00c0-4495-899e-9dc93dcdb82d",
+            "accountId": "70121:7ecc74b0-00c0-4495-899e-9dc93dcdb82d",
+            "emailAddress": "anas.youssoufi@gmail.com",
+            "avatarUrls": {
+              "48x48": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+              "24x24": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+              "16x16": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+              "32x32": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png"
+            },
+            "displayName": "Anas EL YOUSSOUFI",
+            "active": true,
+            "timeZone": "Europe/Paris",
+            "accountType": "atlassian"
+          },
+          "created": "2026-07-23T18:05:48.884+0200",
+          "size": 30118,
+          "mimeType": "image/png",
+          "content": "https://aimtesting.atlassian.net/rest/api/3/attachment/content/10146",
+          "thumbnail": "https://aimtesting.atlassian.net/rest/api/3/attachment/thumbnail/10146"
+        },
+        {
+          "self": "https://aimtesting.atlassian.net/rest/api/3/attachment/10147",
+          "id": "10147",
+          "filename": "step-4-cliquer-sur-le-bouton-login.png",
+          "author": {
+            "self": "https://aimtesting.atlassian.net/rest/api/3/user?accountId=70121%3A7ecc74b0-00c0-4495-899e-9dc93dcdb82d",
+            "accountId": "70121:7ecc74b0-00c0-4495-899e-9dc93dcdb82d",
+            "emailAddress": "anas.youssoufi@gmail.com",
+            "avatarUrls": {
+              "48x48": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+              "24x24": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+              "16x16": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+              "32x32": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png"
+            },
+            "displayName": "Anas EL YOUSSOUFI",
+            "active": true,
+            "timeZone": "Europe/Paris",
+            "accountType": "atlassian"
+          },
+          "created": "2026-07-23T18:05:49.202+0200",
+          "size": 331109,
+          "mimeType": "image/png",
+          "content": "https://aimtesting.atlassian.net/rest/api/3/attachment/content/10147",
+          "thumbnail": "https://aimtesting.atlassian.net/rest/api/3/attachment/thumbnail/10147"
+        },
+        {
+          "self": "https://aimtesting.atlassian.net/rest/api/3/attachment/10148",
+          "id": "10148",
+          "filename": "step-5-verifier-l-acces-a-la-page-inventaire.png",
+          "author": {
+            "self": "https://aimtesting.atlassian.net/rest/api/3/user?accountId=70121%3A7ecc74b0-00c0-4495-899e-9dc93dcdb82d",
+            "accountId": "70121:7ecc74b0-00c0-4495-899e-9dc93dcdb82d",
+            "emailAddress": "anas.youssoufi@gmail.com",
+            "avatarUrls": {
+              "48x48": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+              "24x24": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+              "16x16": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+              "32x32": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png"
+            },
+            "displayName": "Anas EL YOUSSOUFI",
+            "active": true,
+            "timeZone": "Europe/Paris",
+            "accountType": "atlassian"
+          },
+          "created": "2026-07-23T18:05:49.539+0200",
+          "size": 331109,
+          "mimeType": "image/png",
+          "content": "https://aimtesting.atlassian.net/rest/api/3/attachment/content/10148",
+          "thumbnail": "https://aimtesting.atlassian.net/rest/api/3/attachment/thumbnail/10148"
+        },
+        {
+          "self": "https://aimtesting.atlassian.net/rest/api/3/attachment/10149",
+          "id": "10149",
+          "filename": "run-summary.html",
+          "author": {
+            "self": "https://aimtesting.atlassian.net/rest/api/3/user?accountId=70121%3A7ecc74b0-00c0-4495-899e-9dc93dcdb82d",
+            "accountId": "70121:7ecc74b0-00c0-4495-899e-9dc93dcdb82d",
+            "emailAddress": "anas.youssoufi@gmail.com",
+            "avatarUrls": {
+              "48x48": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+              "24x24": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+              "16x16": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+              "32x32": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png"
+            },
+            "displayName": "Anas EL YOUSSOUFI",
+            "active": true,
+            "timeZone": "Europe/Paris",
+            "accountType": "atlassian"
+          },
+          "created": "2026-07-23T18:05:49.906+0200",
+          "size": 1695,
+          "mimeType": "text/html",
+          "content": "https://aimtesting.atlassian.net/rest/api/3/attachment/content/10149"
+        },
+        {
+          "self": "https://aimtesting.atlassian.net/rest/api/3/attachment/10150",
+          "id": "10150",
+          "filename": "run-manifest.json",
+          "author": {
+            "self": "https://aimtesting.atlassian.net/rest/api/3/user?accountId=70121%3A7ecc74b0-00c0-4495-899e-9dc93dcdb82d",
+            "accountId": "70121:7ecc74b0-00c0-4495-899e-9dc93dcdb82d",
+            "emailAddress": "anas.youssoufi@gmail.com",
+            "avatarUrls": {
+              "48x48": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+              "24x24": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+              "16x16": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png",
+              "32x32": "https://secure.gravatar.com/avatar/77fc1004cfec7c972748ca1e0a79b10d?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAY-3.png"
+            },
+            "displayName": "Anas EL YOUSSOUFI",
+            "active": true,
+            "timeZone": "Europe/Paris",
+            "accountType": "atlassian"
+          },
+          "created": "2026-07-23T18:05:50.239+0200",
+          "size": 2107,
+          "mimeType": "application/json",
+          "content": "https://aimtesting.atlassian.net/rest/api/3/attachment/content/10150"
+        }
+      ],
+      "jiraIssueAttachmentCount": 7,
+      "jiraIssueAttachmentVerification": [
+        "run-manifest.json",
+        "run-summary.html",
+        "step-1-ouvrir-la-page-de-connexion-saucedemo.png",
+        "step-2-saisir-le-nom-d-utilisateur.png",
+        "step-3-saisir-le-mot-de-passe.png",
+        "step-4-cliquer-sur-le-bouton-login.png",
+        "step-5-verifier-l-acces-a-la-page-inventaire.png"
+      ],
+      "manifest": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-manifest-login-saucedemo.json"
+    }
+  }
+}

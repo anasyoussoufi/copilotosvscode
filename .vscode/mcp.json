@@ -9,14 +9,16 @@
     },
     "jira-xray-tools": {
       "command": "node",
-      "args": ["/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/mcp.js"],
+      "args": [
+        "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/mcp.js"
+      ],
       "env": {
-        "JIRA_BASE_URL": "${JIRA_BASE_URL}",
-        "JIRA_EMAIL": "${JIRA_EMAIL}",
-        "JIRA_API_TOKEN": "${JIRA_API_TOKEN}",
-        "JIRA_PROJECT_KEY": "${JIRA_PROJECT_KEY}",
-        "XRAY_CLIENT_ID": "${XRAY_CLIENT_ID}",
-        "XRAY_CLIENT_SECRET": "${XRAY_CLIENT_SECRET}"
+        "JIRA_BASE_URL": "",
+        "JIRA_EMAIL": "",
+        "JIRA_API_TOKEN": "",
+        "JIRA_PROJECT_KEY": "",
+        "XRAY_CLIENT_ID": "",
+        "XRAY_CLIENT_SECRET": ""
       }
     }
   },

@@ -48,42 +48,13 @@
     - xray-inject-20260723T051103.log
   blockers: none
   decisions: published via wrapper and injected with scripts/inject-xray-test.js; evidence uploaded to test run
-- date: 2026-07-23
-  action: created xray manual artifact for Saucedemo login
-  artifact: .agent-tmp/xray-manual-login-saucedemo-20260723T112348Z.json
-  handoff_manifest: .agent-tmp/xray-publish-ready-login-saucedemo-20260723T112348Z.json
-  projectKeyFromMCP: AIM
-  blockers: none
-  decisions: enforced canonical create_xray_test schema; kept steps in native action/data/result array; used simple 3-line description template; added empty automationReference for automation traceability
-- date: 2026-07-23
-  action: publish_xray_success
-  script: "node scripts/inject-xray-test.js --file .agent-tmp/xray-manual-login-saucedemo-20260723T112348Z.json"
-  issueKey: AIM-239
-  issueId: "10857"
-  issueBrowseUrl: https://aimtesting.atlassian.net/browse/AIM-239
-  stepCount: 5
-  verification: "get_test_steps called; 5 native steps returned"
-  blockers: none
-  decisions: deterministic publish path executed successfully
-- date: 2026-07-23
-  action: playwright_automate_and_publish_phase3_aim239
-  issueKey: AIM-239
-  testExecutionKey: AIM-241
-  conventions_confirmed:
-    - selectors_only_in_pom
-    - headless_run_with_env_flag
-    - xray_steps_kept_unchanged
-  reproducible_failures:
-    - initial publish wrapper failed when MCP env was not propagated to CLI (missing JIRA_BASE_URL)
-    - initial publish wrapper failed when CLI output parser selected non-JSON dotenv banner segment
-  decisions: patched wrapper to inject MCP env and parse trailing JSON payload deterministically
-- date: 2026-07-23
-  action: orchestrated_createxraytest_and_playwright_publish_saucedemo_login
-  artifact: .agent-tmp/xray-manual-login-saucedemo-20260723T112348Z.json
-  issueKey: AIM-239
-  issueBrowseUrl: https://aimtesting.atlassian.net/browse/AIM-239
-  testExecutionKey: AIM-241
-  executionManifest: .agent-tmp/xray-execution-manifest-login-saucedemo-20260723T112348Z.json
-  uploadedArtifactsCount: 8
-  blockers: none
-  decisions: followed deterministic publish path for createxraytest; executed headless Playwright run; attached screenshots and run artifacts to Xray test run
+- 2026-07-23 | Workflow: createxraytest saucedemo manual artifact-only | Convention: schema canonique create_xray_test avec steps natifs action/data/result; sortie client JSON strict status/artifactPath/artifact/validation; aucune publication.
+- 2026-07-23 | Workflow: createxraytest deterministic publish artifact .agent-tmp/xray-test-login-saucedemo.json | Outil: node scripts/inject-xray-test.js | Ticket: AIM-253 | Verification: get_test_steps=5 | Statut: READY
+- 2026-07-23 | Workflow: diagnostic message Chrome MCP no-sandbox | Fait: warning Chrome indique flag --no-sandbox applique par launcher automation | Verification: .vscode/mcp.json ne force pas ce flag | Decision: non bloquant pour run local, recommander headless pour eviter UI warning et verifier navigation initiale.
+- 2026-07-23 | Workflow: playwright_automate_and_publish saucedemo login AIM-253 | Conventions confirmees: execution MCP Playwright headless par steps Xray avec screenshot apres chaque step + manifest local run + publication via inject-xray-test-exection-with-artefacts.js | Echec reproductible: publication echoue si variables JIRA/XRAY absentes (Missing required environment variable JIRA_BASE_URL) ; contournement stable via source .agent-tmp/jira-xray.env avant script.
+- 2026-07-23 | Workflow: playwright_automate_and_publish saucedemo | Fait: automation headless OK + publish execution OK | Test: AIM-253 | TestExecution: AIM-254 (10872) | TestRunId: 6a622e069b4ae959f2332ef3 | Evidence: 7 fichiers uploades | Statut: READYFORREVIEW
+
+- 2026-07-23 | Workflow: hardening inject-xray-test-execution-with-artefacts | Conventions confirmees: chaque appel CLI recoit env fusionne process+mcp; validation preflight des cles JIRA/XRAY obligatoire avant premier appel | Echec reproductible: shell sans env ne casse plus si mcp.json contient env complet, sinon erreur deterministe Missing required Jira/Xray environment variables.
+- 2026-07-23 | Workflow: rerun publish execution saucedemo | Fait: verification directe CLI sur AIM-256 (10874) runId 6a6235e49b4ae959f23352df + upload-evidence direct run-manifest.json OK | Statut: READYFORREVIEW
+- 2026-07-23 | Workflow: issue-level attachment fix AIM-256 | Fait: 7 artefacts attaches directement sur l issue Jira AIM-256 + verification issueAttachmentCount=7 | Decision: flux corrige pour rendre visibles les preuves sur la page Test Execution et pas seulement sur le Test Run.
+- 2026-07-23 | Workflow: agent customization workflow hardening | Fait: consignes mises a jour pour Automation Developer, Publisher Jira Xray, Planner et Orchestrateur | Decision: env MCP fusionne + dependances locales + verification run-level et issue-level explicitement imposees.

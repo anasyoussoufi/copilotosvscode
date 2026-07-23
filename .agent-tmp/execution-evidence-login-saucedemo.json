@@ -1,0 +1,42 @@
+{
+  "status": "READY",
+  "role": "Automation Developer",
+  "rerunAt": "2026-07-23T15:42:04.382Z",
+  "rerun": {
+    "command": "node scripts/inject-xray-test-exection-with-artefacts.js --summary \"SauceDemo login execution\" --test-ids \"AIM-253\" --files \"/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-1-ouvrir-la-page-de-connexion-saucedemo.png,/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-2-saisir-le-nom-d-utilisateur.png,/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-3-saisir-le-mot-de-passe.png,/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-4-cliquer-sur-le-bouton-login.png,/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-5-verifier-l-acces-a-la-page-inventaire.png,/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-summary.html,/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-manifest.json\" --link-issue \"AIM-253\" --manifest \".agent-tmp/playwright-run-manifest-login-saucedemo.json\"",
+    "exitCode": 0
+  },
+  "publish_result": {
+    "ok": true,
+    "testExecutionKey": "AIM-256",
+    "testExecutionId": "10874",
+    "testRunId": "6a6235e49b4ae959f23352df",
+    "uploaded_count": 7,
+    "uploaded_filenames": [
+      "step-1-ouvrir-la-page-de-connexion-saucedemo.png",
+      "step-2-saisir-le-nom-d-utilisateur.png",
+      "step-3-saisir-le-mot-de-passe.png",
+      "step-4-cliquer-sur-le-bouton-login.png",
+      "step-5-verifier-l-acces-a-la-page-inventaire.png",
+      "run-summary.html",
+      "run-manifest.json"
+    ]
+  },
+  "manifest_path": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-manifest-login-saucedemo.json",
+  "proof_files": [
+    "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/post-publish-upload-evidence-raw.txt",
+    "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/post-publish-upload-verification.json",
+    "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/post-publish-get-test-run-AIM-254.txt",
+    "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/post-publish-issue-attachments-AIM-254.json",
+    "/Users/user/Desktop/copilotOSVScode/.agent-tmp/logs/inject-xray-test-execution-with-artefacts__AIM__SauceDemo-login-execution__20260723T154015Z.log.json"
+  ],
+  "notes": [
+    "Rerun executed without sourcing .agent-tmp/jira-xray.env",
+    "Upload proof extracted from upload_evidence stdout embedded in publish manifest"
+  ],
+  "issueLevelAttachmentVerification": {
+    "issueKey": "AIM-256",
+    "attachmentCount": 7,
+    "verificationFile": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/aim-256-issue-attachments.json"
+  }
+}

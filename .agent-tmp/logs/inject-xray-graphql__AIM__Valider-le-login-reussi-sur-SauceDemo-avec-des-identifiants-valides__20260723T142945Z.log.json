@@ -1,0 +1,383 @@
+{
+  "startedAt": "2026-07-23T14:29:45.354Z",
+  "script": "inject-xray-graphql.js",
+  "context": {
+    "artifactPath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/xray-test-login-saucedemo.json",
+    "projectKey": "AIM",
+    "summary": "Valider le login reussi sur SauceDemo avec des identifiants valides",
+    "forcedTestType": "Manual"
+  },
+  "events": [
+    {
+      "at": "2026-07-23T14:29:45.354Z",
+      "type": "artifact_loaded",
+      "payload": {
+        "rawArtifact": {
+          "operation": "create_xray_test",
+          "testType": "Manual",
+          "projectKey": "AIM",
+          "summary": "Valider le login reussi sur SauceDemo avec des identifiants valides",
+          "description": "Objectif: Valider qu'un utilisateur valide peut se connecter a SauceDemo et acceder a la page inventaire.\nPreconditions: Application accessible; utilisateur standard_user actif.\nResultat attendu global: L'utilisateur est authentifie et la page inventaire est affichee.",
+          "steps": [
+            {
+              "action": "Ouvrir la page de connexion SauceDemo",
+              "data": "https://www.saucedemo.com",
+              "result": "La page de connexion SauceDemo s'affiche avec les champs Username, Password et le bouton Login."
+            },
+            {
+              "action": "Saisir le nom d'utilisateur",
+              "data": "standard_user",
+              "result": "Le champ Username contient la valeur standard_user."
+            },
+            {
+              "action": "Saisir le mot de passe",
+              "data": "secret_sauce",
+              "result": "Le champ Password contient la valeur saisie en mode masque."
+            },
+            {
+              "action": "Cliquer sur le bouton Login",
+              "data": "Bouton Login",
+              "result": "La navigation est lancee vers la zone authentifiee de l'application."
+            },
+            {
+              "action": "Verifier l'acces a la page inventaire",
+              "data": "URL contient /inventory.html; titre de la page inventaire visible",
+              "result": "La page inventaire est affichee et l'utilisateur est connecte."
+            }
+          ],
+          "priority": "Medium",
+          "requirement_links": [],
+          "story_links": [],
+          "preconditions": [
+            "Application SauceDemo accessible",
+            "Compte standard_user disponible"
+          ],
+          "test_data": [
+            {
+              "field": "URL",
+              "value": "https://www.saucedemo.com"
+            },
+            {
+              "field": "USERNAME",
+              "value": "standard_user"
+            },
+            {
+              "field": "PASSWORD",
+              "value": "secret_sauce"
+            }
+          ],
+          "dataset_row_proposal": [
+            {
+              "parameter": "USERNAME",
+              "value": "standard_user"
+            },
+            {
+              "parameter": "PASSWORD",
+              "value": "secret_sauce"
+            }
+          ],
+          "assumptions": [],
+          "open_questions": [],
+          "status": "READY_FOR_REVIEW"
+        },
+        "normalizedArtifact": {
+          "summary": "Valider le login reussi sur SauceDemo avec des identifiants valides",
+          "description": "Objectif: Valider qu'un utilisateur valide peut se connecter a SauceDemo et acceder a la page inventaire.\nPreconditions: Application accessible; utilisateur standard_user actif.\nResultat attendu global: L'utilisateur est authentifie et la page inventaire est affichee.\n\nPreconditions:\n1. Application SauceDemo accessible\n2. Compte standard_user disponible\n\nTest data:\n- URL: https://www.saucedemo.com\n- USERNAME: standard_user\n- PASSWORD: secret_sauce",
+          "projectKey": "AIM",
+          "steps": [
+            {
+              "action": "Ouvrir la page de connexion SauceDemo",
+              "data": "https://www.saucedemo.com",
+              "result": "La page de connexion SauceDemo s'affiche avec les champs Username, Password et le bouton Login."
+            },
+            {
+              "action": "Saisir le nom d'utilisateur",
+              "data": "standard_user",
+              "result": "Le champ Username contient la valeur standard_user."
+            },
+            {
+              "action": "Saisir le mot de passe",
+              "data": "secret_sauce",
+              "result": "Le champ Password contient la valeur saisie en mode masque."
+            },
+            {
+              "action": "Cliquer sur le bouton Login",
+              "data": "Bouton Login",
+              "result": "La navigation est lancee vers la zone authentifiee de l'application."
+            },
+            {
+              "action": "Verifier l'acces a la page inventaire",
+              "data": "URL contient /inventory.html; titre de la page inventaire visible",
+              "result": "La page inventaire est affichee et l'utilisateur est connecte."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "at": "2026-07-23T14:29:45.354Z",
+      "type": "auth_request_payload",
+      "payload": {
+        "client_id": "5F54362B9AD542879EA50C14C15AF886",
+        "client_secret": "847d8ae30ddc0e9212ff0abd394f851aa5b58623ca5034f8355ab99e1cb6705b"
+      }
+    },
+    {
+      "at": "2026-07-23T14:29:46.387Z",
+      "type": "auth_response",
+      "payload": {
+        "ok": true,
+        "status": 200,
+        "statusText": "OK",
+        "json": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0ZW5hbnQiOiJhYzllZGVjMS02MWQxLTM1NTUtYThhYi04N2RlNWMxN2Y2MzAiLCJhY2NvdW50SWQiOiI3MDEyMTo3ZWNjNzRiMC0wMGMwLTQ0OTUtODk5ZS05ZGM5M2RjZGI4MmQiLCJpc1hlYSI6ZmFsc2UsImlhdCI6MTc4NDgxNjk4NiwiZXhwIjoxNzg0OTAzMzg2LCJhdWQiOiI1RjU0MzYyQjlBRDU0Mjg3OUVBNTBDMTRDMTVBRjg4NiIsImlzcyI6ImNvbS54cGFuZGl0LnBsdWdpbnMueHJheSIsInN1YiI6IjVGNTQzNjJCOUFENTQyODc5RUE1MEMxNEMxNUFGODg2In0.34z4Ubmbr67TUA-T5KPvgAeliTa1kewG4dOc4gHbKIY"
+      }
+    },
+    {
+      "at": "2026-07-23T14:29:46.387Z",
+      "type": "create_test_request_payload",
+      "payload": {
+        "query": "\n      mutation CreateManualTest(\n        $testType: UpdateTestTypeInput,\n        $steps: [CreateStepInput],\n        $jira: JSON!\n      ) {\n        createTest(\n          testType: $testType,\n          steps: $steps,\n          jira: $jira\n        ) {\n          test {\n            issueId\n            testType {\n              name\n              kind\n            }\n            steps {\n              id\n              action\n              data\n              result\n            }\n            jira(fields: [\"key\"])\n          }\n          warnings\n        }\n      }\n    ",
+        "variables": {
+          "testType": {
+            "name": "Manual"
+          },
+          "steps": [
+            {
+              "action": "Ouvrir la page de connexion SauceDemo",
+              "data": "https://www.saucedemo.com",
+              "result": "La page de connexion SauceDemo s'affiche avec les champs Username, Password et le bouton Login."
+            },
+            {
+              "action": "Saisir le nom d'utilisateur",
+              "data": "standard_user",
+              "result": "Le champ Username contient la valeur standard_user."
+            },
+            {
+              "action": "Saisir le mot de passe",
+              "data": "secret_sauce",
+              "result": "Le champ Password contient la valeur saisie en mode masque."
+            },
+            {
+              "action": "Cliquer sur le bouton Login",
+              "data": "Bouton Login",
+              "result": "La navigation est lancee vers la zone authentifiee de l'application."
+            },
+            {
+              "action": "Verifier l'acces a la page inventaire",
+              "data": "URL contient /inventory.html; titre de la page inventaire visible",
+              "result": "La page inventaire est affichee et l'utilisateur est connecte."
+            }
+          ],
+          "jira": {
+            "fields": {
+              "summary": "Valider le login reussi sur SauceDemo avec des identifiants valides",
+              "description": "Objectif: Valider qu'un utilisateur valide peut se connecter a SauceDemo et acceder a la page inventaire.\nPreconditions: Application accessible; utilisateur standard_user actif.\nResultat attendu global: L'utilisateur est authentifie et la page inventaire est affichee.\n\nPreconditions:\n1. Application SauceDemo accessible\n2. Compte standard_user disponible\n\nTest data:\n- URL: https://www.saucedemo.com\n- USERNAME: standard_user\n- PASSWORD: secret_sauce",
+              "project": {
+                "key": "AIM"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-07-23T14:29:49.846Z",
+      "type": "create_test_response",
+      "payload": {
+        "ok": true,
+        "status": 200,
+        "statusText": "OK",
+        "json": {
+          "data": {
+            "createTest": {
+              "test": {
+                "issueId": "10871",
+                "testType": {
+                  "name": "Manual",
+                  "kind": "Steps"
+                },
+                "steps": [
+                  {
+                    "id": "7eb56b1f-a2ea-40fa-b724-8aade28bc7d2",
+                    "action": "Ouvrir la page de connexion SauceDemo",
+                    "data": "https://www.saucedemo.com",
+                    "result": "La page de connexion SauceDemo s'affiche avec les champs Username, Password et le bouton Login."
+                  },
+                  {
+                    "id": "08dd156b-1a91-428c-a724-b12b742cc835",
+                    "action": "Saisir le nom d'utilisateur",
+                    "data": "standard_user",
+                    "result": "Le champ Username contient la valeur standard_user."
+                  },
+                  {
+                    "id": "95a2c1ae-8f3e-423d-89be-c215df1cbecd",
+                    "action": "Saisir le mot de passe",
+                    "data": "secret_sauce",
+                    "result": "Le champ Password contient la valeur saisie en mode masque."
+                  },
+                  {
+                    "id": "0bb32f04-95a0-436b-ac80-d7b414314a95",
+                    "action": "Cliquer sur le bouton Login",
+                    "data": "Bouton Login",
+                    "result": "La navigation est lancee vers la zone authentifiee de l'application."
+                  },
+                  {
+                    "id": "e5285927-3248-4110-a35d-967be9853abd",
+                    "action": "Verifier l'acces a la page inventaire",
+                    "data": "URL contient /inventory.html; titre de la page inventaire visible",
+                    "result": "La page inventaire est affichee et l'utilisateur est connecte."
+                  }
+                ],
+                "jira": {
+                  "key": "AIM-253"
+                }
+              },
+              "warnings": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-07-23T14:29:49.847Z",
+      "type": "read_back_1_request_payload",
+      "payload": {
+        "query": "\n    query GetTest($issueId: String!) {\n      getTest(issueId: $issueId) {\n        issueId\n        testType {\n          name\n          kind\n        }\n        steps {\n          id\n          action\n          data\n          result\n        }\n        jira(fields: [\"key\"])\n      }\n    }\n  ",
+        "variables": {
+          "issueId": "10871"
+        }
+      }
+    },
+    {
+      "at": "2026-07-23T14:29:50.864Z",
+      "type": "read_back_1_response",
+      "payload": {
+        "ok": true,
+        "status": 200,
+        "statusText": "OK",
+        "json": {
+          "data": {
+            "getTest": {
+              "issueId": "10871",
+              "testType": {
+                "name": "Manual",
+                "kind": "Steps"
+              },
+              "steps": [
+                {
+                  "id": "7eb56b1f-a2ea-40fa-b724-8aade28bc7d2",
+                  "action": "Ouvrir la page de connexion SauceDemo",
+                  "data": "https://www.saucedemo.com",
+                  "result": "La page de connexion SauceDemo s'affiche avec les champs Username, Password et le bouton Login."
+                },
+                {
+                  "id": "08dd156b-1a91-428c-a724-b12b742cc835",
+                  "action": "Saisir le nom d'utilisateur",
+                  "data": "standard_user",
+                  "result": "Le champ Username contient la valeur standard_user."
+                },
+                {
+                  "id": "95a2c1ae-8f3e-423d-89be-c215df1cbecd",
+                  "action": "Saisir le mot de passe",
+                  "data": "secret_sauce",
+                  "result": "Le champ Password contient la valeur saisie en mode masque."
+                },
+                {
+                  "id": "0bb32f04-95a0-436b-ac80-d7b414314a95",
+                  "action": "Cliquer sur le bouton Login",
+                  "data": "Bouton Login",
+                  "result": "La navigation est lancee vers la zone authentifiee de l'application."
+                },
+                {
+                  "id": "e5285927-3248-4110-a35d-967be9853abd",
+                  "action": "Verifier l'acces a la page inventaire",
+                  "data": "URL contient /inventory.html; titre de la page inventaire visible",
+                  "result": "La page inventaire est affichee et l'utilisateur est connecte."
+                }
+              ],
+              "jira": {
+                "key": "AIM-253"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-07-23T14:29:50.865Z",
+      "type": "read_back_summary",
+      "payload": {
+        "attempt": 1,
+        "issueId": "10871",
+        "stepCount": 5,
+        "testType": {
+          "name": "Manual",
+          "kind": "Steps"
+        },
+        "jira": {
+          "key": "AIM-253"
+        }
+      }
+    }
+  ],
+  "finishedAt": "2026-07-23T14:29:50.866Z",
+  "status": "success",
+  "result": {
+    "ok": true,
+    "issueId": "10871",
+    "issueKey": "AIM-253",
+    "issueBrowseUrl": "https://aimtesting.atlassian.net/browse/AIM-253",
+    "forcedTestType": "Manual",
+    "createdTestType": "Manual",
+    "readBackTestType": "Manual",
+    "artifactStepCount": 5,
+    "persistedStepCount": 5,
+    "artifactPath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/xray-test-login-saucedemo.json",
+    "logPath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/logs/inject-xray-graphql__AIM__Valider-le-login-reussi-sur-SauceDemo-avec-des-identifiants-valides__20260723T142945Z.log.json",
+    "createWarnings": [],
+    "readBackPayload": {
+      "getTest": {
+        "issueId": "10871",
+        "testType": {
+          "name": "Manual",
+          "kind": "Steps"
+        },
+        "steps": [
+          {
+            "id": "7eb56b1f-a2ea-40fa-b724-8aade28bc7d2",
+            "action": "Ouvrir la page de connexion SauceDemo",
+            "data": "https://www.saucedemo.com",
+            "result": "La page de connexion SauceDemo s'affiche avec les champs Username, Password et le bouton Login."
+          },
+          {
+            "id": "08dd156b-1a91-428c-a724-b12b742cc835",
+            "action": "Saisir le nom d'utilisateur",
+            "data": "standard_user",
+            "result": "Le champ Username contient la valeur standard_user."
+          },
+          {
+            "id": "95a2c1ae-8f3e-423d-89be-c215df1cbecd",
+            "action": "Saisir le mot de passe",
+            "data": "secret_sauce",
+            "result": "Le champ Password contient la valeur saisie en mode masque."
+          },
+          {
+            "id": "0bb32f04-95a0-436b-ac80-d7b414314a95",
+            "action": "Cliquer sur le bouton Login",
+            "data": "Bouton Login",
+            "result": "La navigation est lancee vers la zone authentifiee de l'application."
+          },
+          {
+            "id": "e5285927-3248-4110-a35d-967be9853abd",
+            "action": "Verifier l'acces a la page inventaire",
+            "data": "URL contient /inventory.html; titre de la page inventaire visible",
+            "result": "La page inventaire est affichee et l'utilisateur est connecte."
+          }
+        ],
+        "jira": {
+          "key": "AIM-253"
+        }
+      }
+    }
+  }
+}

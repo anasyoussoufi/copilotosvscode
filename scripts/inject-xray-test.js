@@ -5,15 +5,30 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const rootDir = path.resolve(__dirname, '..');
+const localEnvPath = path.join(rootDir, '.agent-tmp', 'jira-xray.env');
+
+function loadKeyValueEnv(filePath) {
+  if (!fs.existsSync(filePath)) return {};
+  const content = fs.readFileSync(filePath, 'utf8');
+  const result = {};
+  for (const line of content.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    const separatorIndex = trimmed.indexOf('=');
+    if (separatorIndex < 1) continue;
+    const key = trimmed.slice(0, separatorIndex).trim();
+    let value = trimmed.slice(separatorIndex + 1).trim();
+    if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
+      value = value.slice(1, -1);
+    }
+    result[key] = value;
+  }
+  return result;
+}
+
+const localRuntimeEnv = loadKeyValueEnv(localEnvPath);
 const mcpConfigPath = path.join(rootDir, '.vscode', 'mcp.json');
 const logsDir = path.join(rootDir, '.agent-tmp', 'logs');
-
-const { setConfig } = require(path.join(rootDir, '.mcp', 'jira-xray-tools', 'dist', 'config'));
-const { createTest } = require(path.join(rootDir, '.mcp', 'jira-xray-tools', 'dist', 'modules', 'tests'));
-const {
-  getTestStepsFlow,
-  addTestStepsFlow,
-} = require(path.join(rootDir, '.mcp', 'jira-xray-tools', 'dist', 'application', 'flows'));
 
 function printJson(payload) {
   process.stdout.write(`${JSON.stringify(payload, null, 2)}\n`);
@@ -28,20 +43,21 @@ function timestampCompact() {
 }
 
 function sanitizeFilePart(value) {
-  return String(value || 'unknown').replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
+  return String(value || 'unknown')
+    .replace(/[^a-zA-Z0-9._-]+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '');
 }
 
 function maskSecrets(value) {
-  if (Array.isArray(value)) {
-    return value.map(maskSecrets);
-  }
-  if (!value || typeof value !== 'object') {
-    return value;
-  }
+  if (Array.isArray(value)) return value.map(maskSecrets);
+  if (!value || typeof value !== 'object') return value;
+
   const secretKeys = new Set([
     'apiToken', 'clientSecret', 'clientId', 'authorization', 'auth', 'token', 'password',
     'JIRA_API_TOKEN', 'XRAY_CLIENT_SECRET', 'XRAY_CLIENT_ID'
   ]);
+
   const out = {};
   for (const [key, val] of Object.entries(value)) {
     if (secretKeys.has(key)) {
@@ -58,15 +74,16 @@ function maskSecrets(value) {
 function createLogger(context = {}) {
   ensureDir(logsDir);
   const baseName = [
-    'inject-xray-test',
+    'inject-xray-graphql',
     sanitizeFilePart(context.projectKey || 'project'),
     sanitizeFilePart(context.summary || 'artifact'),
     timestampCompact(),
   ].join('__');
+
   const logPath = path.join(logsDir, `${baseName}.log.json`);
   const log = {
     startedAt: new Date().toISOString(),
-    script: 'inject-xray-test.js',
+    script: 'inject-xray-graphql.js',
     context,
     events: [],
   };
@@ -83,9 +100,7 @@ function createLogger(context = {}) {
   function finalize(status, payload) {
     log.finishedAt = new Date().toISOString();
     log.status = status;
-    if (payload !== undefined) {
-      log.result = maskSecrets(payload);
-    }
+    if (payload !== undefined) log.result = maskSecrets(payload);
     flush();
   }
 
@@ -113,12 +128,6 @@ function parseArgs(argv) {
     }
   }
   return args;
-}
-
-function isTruthyFlag(value) {
-  if (value === undefined) return false;
-  const normalized = String(value).trim().toLowerCase();
-  return normalized === 'true' || normalized === '1' || normalized === 'yes';
 }
 
 function requireFile(filePath, label) {
@@ -165,7 +174,7 @@ function loadMcpEnv() {
     xray: {
       clientId: String(env.XRAY_CLIENT_ID),
       clientSecret: String(env.XRAY_CLIENT_SECRET),
-      baseUrl: 'https://xray.cloud.getxray.app',
+      baseUrl: 'https://xray.cloud.getxray.app/api/v2',
     },
   };
 }
@@ -184,24 +193,20 @@ function normalizeDescription(artifact) {
   const testData = artifact.testData ?? artifact.test_data;
   if (testData) {
     const formatted = Array.isArray(testData)
-      ? testData
-          .map((item) => {
-            if (!item || typeof item !== 'object') return null;
-            const name = item.name ? String(item.name) : item.field ? String(item.field) : undefined;
-            const value = item.value !== undefined ? String(item.value) : undefined;
-            if (!name) return null;
-            return `${name}: ${value ?? ''}`.trim();
-          })
-          .filter(Boolean)
-      : Object.entries(testData)
-          .map(([name, val]) => {
-            if (!val || typeof val !== 'object') return `${name}`;
-            const source = val.source ? String(val.source) : 'n/a';
-            const envVar = val.envVar ? String(val.envVar) : 'n/a';
-            const placeholder = val.placeholder ? String(val.placeholder) : '';
-            return `${name}: source=${source}, env=${envVar}, placeholder=${placeholder}`;
-          })
-          .filter(Boolean);
+      ? testData.map((item) => {
+          if (!item || typeof item !== 'object') return null;
+          const name = item.name ? String(item.name) : item.field ? String(item.field) : undefined;
+          const value = item.value !== undefined ? String(item.value) : undefined;
+          if (!name) return null;
+          return `${name}: ${value ?? ''}`.trim();
+        }).filter(Boolean)
+      : Object.entries(testData).map(([name, val]) => {
+          if (!val || typeof val !== 'object') return `${name}`;
+          const source = val.source ? String(val.source) : 'n/a';
+          const envVar = val.envVar ? String(val.envVar) : 'n/a';
+          const placeholder = val.placeholder ? String(val.placeholder) : '';
+          return `${name}: source=${source}, env=${envVar}, placeholder=${placeholder}`;
+        }).filter(Boolean);
 
     if (formatted.length > 0) {
       chunks.push(`Test data:\n${formatted.map((line) => `- ${line}`).join('\n')}`);
@@ -220,29 +225,26 @@ function normalizeSteps(rawSteps) {
     if (!step || typeof step !== 'object') {
       fail('Invalid step object', { index });
     }
+
     const action = typeof step.action === 'string' ? step.action.trim() : '';
     if (!action) {
       fail('Step action is required', { index });
     }
-    const data = typeof step.data === 'string' ? step.data : undefined;
-    const result = typeof step.result === 'string'
-      ? step.result
-      : typeof step.expected === 'string'
-      ? step.expected
-      : typeof step.expectedResult === 'string'
-      ? step.expectedResult
-      : undefined;
-    return {
-      action,
-      ...(data !== undefined ? { data } : {}),
-      ...(result !== undefined ? { result } : {}),
-    };
+
+    const data = typeof step.data === 'string' ? step.data : '';
+    const result =
+      typeof step.result === 'string' ? step.result :
+      typeof step.expected === 'string' ? step.expected :
+      typeof step.expectedResult === 'string' ? step.expectedResult : '';
+
+    return { action, data, result };
   });
 }
 
 function loadArtifact(filePath) {
   const absolutePath = path.resolve(rootDir, filePath);
   const raw = requireFile(absolutePath, 'Artifact file');
+
   let artifact;
   try {
     artifact = JSON.parse(raw);
@@ -254,28 +256,19 @@ function loadArtifact(filePath) {
     fail('Artifact must be a JSON object', { file: absolutePath });
   }
 
-  const allowedOperations = new Set(['createxraytest', 'create_xray_test']);
-  const op = String(artifact.operation ?? '').trim();
-  if (op.length > 0 && !allowedOperations.has(op)) {
-    fail('Unsupported artifact operation', {
-      expected: Array.from(allowedOperations),
-      received: artifact.operation,
-    });
-  }
-
   if (typeof artifact.summary !== 'string' || artifact.summary.trim().length === 0) {
     fail('Artifact summary is required', { file: absolutePath });
   }
-
-  const steps = normalizeSteps(artifact.steps);
 
   return {
     absolutePath,
     rawArtifact: artifact,
     summary: artifact.summary.trim(),
     description: normalizeDescription(artifact),
-    projectKey: typeof artifact.projectKey === 'string' && artifact.projectKey.trim().length > 0 ? artifact.projectKey.trim() : undefined,
-    steps,
+    projectKey: typeof artifact.projectKey === 'string' && artifact.projectKey.trim().length > 0
+      ? artifact.projectKey.trim()
+      : undefined,
+    steps: normalizeSteps(artifact.steps),
   };
 }
 
@@ -283,48 +276,178 @@ async function sleep(ms) {
   await new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-async function readBackWithRetry(issueKey, logger, attempts = 3, delayMs = 1200) {
-  let lastVerification;
-  for (let attempt = 1; attempt <= attempts; attempt += 1) {
-    lastVerification = await getTestStepsFlow({ issueIdOrKey: issueKey });
-    const stepCount = Array.isArray(lastVerification?.steps) ? lastVerification.steps.length : 0;
-    logger.addEvent('read_back_response', { attempt, issueKey, stepCount, payload: lastVerification });
-    if (stepCount > 0 || attempt === attempts) {
-      return lastVerification;
+async function postJson(url, body, headers = {}) {
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      ...headers,
+    },
+    body: JSON.stringify(body),
+  });
+
+  const text = await response.text();
+  let json;
+  try {
+    json = text ? JSON.parse(text) : null;
+  } catch {
+    json = { raw: text };
+  }
+
+  return {
+    ok: response.ok,
+    status: response.status,
+    statusText: response.statusText,
+    json,
+  };
+}
+
+async function authenticateXray(runtimeConfig, logger) {
+  const url = `${runtimeConfig.xray.baseUrl}/authenticate`;
+  const body = {
+    client_id: runtimeConfig.xray.clientId,
+    client_secret: runtimeConfig.xray.clientSecret,
+  };
+
+  logger.addEvent('auth_request_payload', body);
+  const response = await postJson(url, body);
+
+  logger.addEvent('auth_response', response);
+
+  if (!response.ok) {
+    fail('Xray authentication failed', response);
+  }
+
+  const token = typeof response.json === 'string'
+    ? response.json
+    : typeof response.json?.token === 'string'
+    ? response.json.token
+    : typeof response.json?.raw === 'string'
+    ? response.json.raw.replace(/^"|"$/g, '')
+    : null;
+
+  if (!token) {
+    fail('Unable to extract Xray token', response);
+  }
+
+  return token;
+}
+
+async function graphqlRequest(token, query, variables, logger, eventPrefix) {
+  const url = 'https://xray.cloud.getxray.app/api/v2/graphql';
+  const payload = { query, variables };
+
+  logger.addEvent(`${eventPrefix}_request_payload`, payload);
+
+  const response = await postJson(
+    url,
+    payload,
+    { Authorization: `Bearer ${token}` }
+  );
+
+  logger.addEvent(`${eventPrefix}_response`, response);
+
+  if (!response.ok) {
+    fail(`GraphQL request failed for ${eventPrefix}`, response);
+  }
+
+  if (response.json?.errors?.length) {
+    fail(`GraphQL returned errors for ${eventPrefix}`, response.json);
+  }
+
+  return response.json?.data;
+}
+
+async function getTestByIssueId(token, issueId, logger, attemptLabel = 'read_back') {
+  const query = `
+    query GetTest($issueId: String!) {
+      getTest(issueId: $issueId) {
+        issueId
+        testType {
+          name
+          kind
+        }
+        steps {
+          id
+          action
+          data
+          result
+        }
+        jira(fields: ["key"])
+      }
     }
+  `;
+
+  return graphqlRequest(token, query, { issueId }, logger, attemptLabel);
+}
+
+async function readBackWithRetry(token, issueId, logger, attempts = 4, delayMs = 1500) {
+  let last;
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    const data = await getTestByIssueId(token, issueId, logger, `read_back_${attempt}`);
+    const test = data?.getTest;
+    const stepCount = Array.isArray(test?.steps) ? test.steps.length : 0;
+    logger.addEvent('read_back_summary', {
+      attempt,
+      issueId,
+      stepCount,
+      testType: test?.testType,
+      jira: test?.jira,
+    });
+
+    last = data;
+    if (stepCount > 0 || attempt === attempts) return data;
     await sleep(delayMs);
   }
-  return lastVerification;
+  return last;
+}
+
+async function addStepsIndividually(token, issueId, steps, logger) {
+  const mutation = `
+    mutation AddTestStep($issueId: String!, $step: CreateStepInput!) {
+      addTestStep(issueId: $issueId, step: $step) {
+        id
+        action
+        data
+        result
+      }
+    }
+  `;
+
+  const responses = [];
+  for (let index = 0; index < steps.length; index += 1) {
+    const step = steps[index];
+    const data = await graphqlRequest(
+      token,
+      mutation,
+      { issueId, step },
+      logger,
+      `add_step_${index + 1}`
+    );
+    responses.push(data?.addTestStep ?? null);
+  }
+  return responses;
 }
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const artifactPath = args.file;
-  const strictStepCount = args['strict-step-count'] === undefined ? true : isTruthyFlag(args['strict-step-count']);
 
   if (!artifactPath) {
     fail('Missing required argument --file <artifactPath>');
   }
 
   const runtimeConfig = loadMcpEnv();
-  setConfig(runtimeConfig);
   const artifact = loadArtifact(artifactPath);
 
   const logger = createLogger({
     artifactPath: artifact.absolutePath,
     projectKey: artifact.projectKey ?? runtimeConfig.jira.projectKey,
     summary: artifact.summary,
-    strictStepCount,
+    forcedTestType: 'Manual',
   });
 
   try {
-    const createPayload = {
-      summary: artifact.summary,
-      description: artifact.description,
-      projectKey: artifact.projectKey ?? runtimeConfig.jira.projectKey,
-      steps: artifact.steps,
-    };
-
     logger.addEvent('artifact_loaded', {
       rawArtifact: artifact.rawArtifact,
       normalizedArtifact: {
@@ -335,55 +458,109 @@ async function main() {
       },
     });
 
-    logger.addEvent('create_request_payload', createPayload);
-    const created = await createTest(createPayload);
-    logger.addEvent('create_response', created);
+    const token = await authenticateXray(runtimeConfig, logger);
 
-    const issueKey = created?.key;
-    const issueId = created?.id;
+    const createMutation = `
+      mutation CreateManualTest(
+        $testType: UpdateTestTypeInput,
+        $steps: [CreateStepInput],
+        $jira: JSON!
+      ) {
+        createTest(
+          testType: $testType,
+          steps: $steps,
+          jira: $jira
+        ) {
+          test {
+            issueId
+            testType {
+              name
+              kind
+            }
+            steps {
+              id
+              action
+              data
+              result
+            }
+            jira(fields: ["key"])
+          }
+          warnings
+        }
+      }
+    `;
 
-    if (!issueKey || !issueId) {
-      logger.finalize('error', { reason: 'missing_issue_identifiers', created });
-      fail('Xray createTest returned incomplete issue identifiers', { created, logPath: logger.logPath });
+    const variables = {
+      testType: { name: 'Manual' },
+      steps: artifact.steps,
+      jira: {
+        fields: {
+          summary: artifact.summary,
+          description: artifact.description,
+          project: { key: artifact.projectKey ?? runtimeConfig.jira.projectKey },
+        },
+      },
+    };
+
+    const createData = await graphqlRequest(token, createMutation, variables, logger, 'create_test');
+    const createdTest = createData?.createTest?.test;
+    const issueId = createdTest?.issueId;
+    const issueKey = createdTest?.jira?.key;
+    const createdType = createdTest?.testType?.name;
+
+    if (!issueId || !issueKey) {
+      logger.finalize('error', { reason: 'missing_identifiers', createData });
+      fail('Xray createTest did not return issueId/key', { createData, logPath: logger.logPath });
     }
 
-    let verification = await readBackWithRetry(issueKey, logger, 3, 1200);
-    let stepCount = Array.isArray(verification?.steps) ? verification.steps.length : 0;
-
-    if (stepCount !== artifact.steps.length && artifact.steps.length > 0) {
-      const addPayload = { issueIdOrKey: issueKey, steps: artifact.steps };
-      logger.addEvent('add_steps_request_payload', addPayload);
-      const addResponse = await addTestStepsFlow(addPayload);
-      logger.addEvent('add_steps_response', addResponse);
-      verification = await readBackWithRetry(issueKey, logger, 3, 1200);
-      stepCount = Array.isArray(verification?.steps) ? verification.steps.length : 0;
+    if (createdType !== 'Manual') {
+      logger.finalize('error', { reason: 'unexpected_test_type', createdType, issueId, issueKey });
+      fail('Created test is not Manual', { createdType, issueId, issueKey, logPath: logger.logPath });
     }
 
-    if (artifact.steps.length > 0 && stepCount === 0) {
-      logger.finalize('error', {
-        reason: 'no_steps_persisted',
-        issueKey,
-        artifactStepCount: artifact.steps.length,
-        persistedStepCount: stepCount,
-        verification,
+    let readBack = await readBackWithRetry(token, issueId, logger, 4, 1500);
+    let persistedSteps = readBack?.getTest?.steps ?? [];
+    let stepCount = persistedSteps.length;
+
+    if (stepCount !== artifact.steps.length) {
+      const addResponses = await addStepsIndividually(token, issueId, artifact.steps, logger);
+      logger.addEvent('add_steps_batch_summary', {
+        issueId,
+        addedCount: addResponses.filter(Boolean).length,
+        requestedCount: artifact.steps.length,
       });
-      fail('Test created but no steps persisted in Xray', {
+
+      readBack = await readBackWithRetry(token, issueId, logger, 4, 1500);
+      persistedSteps = readBack?.getTest?.steps ?? [];
+      stepCount = persistedSteps.length;
+    }
+
+    if (readBack?.getTest?.testType?.name !== 'Manual') {
+      logger.finalize('error', {
+        reason: 'readback_not_manual',
+        issueId,
         issueKey,
-        artifactStepCount: artifact.steps.length,
-        persistedStepCount: stepCount,
+        readBackType: readBack?.getTest?.testType,
+      });
+      fail('Read-back test type is not Manual', {
+        issueId,
+        issueKey,
+        readBackType: readBack?.getTest?.testType,
         logPath: logger.logPath,
       });
     }
 
-    if (strictStepCount && stepCount !== artifact.steps.length) {
+    if (stepCount !== artifact.steps.length) {
       logger.finalize('error', {
         reason: 'step_count_mismatch',
+        issueId,
         issueKey,
         artifactStepCount: artifact.steps.length,
         persistedStepCount: stepCount,
-        verification,
+        readBackPayload: readBack,
       });
-      fail('Step count mismatch in strict mode', {
+      fail('Step count mismatch after direct GraphQL create/read/add flow', {
+        issueId,
         issueKey,
         artifactStepCount: artifact.steps.length,
         persistedStepCount: stepCount,
@@ -393,15 +570,18 @@ async function main() {
 
     const payload = {
       ok: true,
-      issueKey,
       issueId,
+      issueKey,
       issueBrowseUrl: `${runtimeConfig.jira.baseUrl}/browse/${issueKey}`,
-      stepCount,
+      forcedTestType: 'Manual',
+      createdTestType: createdType,
+      readBackTestType: readBack?.getTest?.testType?.name,
       artifactStepCount: artifact.steps.length,
-      strictStepCount,
+      persistedStepCount: stepCount,
       artifactPath: artifact.absolutePath,
       logPath: logger.logPath,
-      readBackPayload: verification,
+      createWarnings: createData?.createTest?.warnings ?? [],
+      readBackPayload: readBack,
     };
 
     logger.finalize('success', payload);
@@ -413,7 +593,7 @@ async function main() {
       logPath: logger.logPath,
     };
     logger.finalize('error', details);
-    fail('Failed to inject Xray test', details);
+    fail('Failed to inject Xray test via direct GraphQL', details);
   }
 }
 

@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "issueKey": "AIM-256",
+  "uploadStatus": 200,
+  "uploadedCount": 7,
+  "uploadedFilenames": [
+    "step-1-ouvrir-la-page-de-connexion-saucedemo.png",
+    "step-2-saisir-le-nom-d-utilisateur.png",
+    "step-3-saisir-le-mot-de-passe.png",
+    "step-4-cliquer-sur-le-bouton-login.png",
+    "step-5-verifier-l-acces-a-la-page-inventaire.png",
+    "run-summary.html",
+    "run-manifest.json"
+  ],
+  "issueAttachmentCount": 7,
+  "issueAttachmentFilenames": [
+    "run-manifest.json",
+    "run-summary.html",
+    "step-1-ouvrir-la-page-de-connexion-saucedemo.png",
+    "step-2-saisir-le-nom-d-utilisateur.png",
+    "step-3-saisir-le-mot-de-passe.png",
+    "step-4-cliquer-sur-le-bouton-login.png",
+    "step-5-verifier-l-acces-a-la-page-inventaire.png"
+  ]
+}

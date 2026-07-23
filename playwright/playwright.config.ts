@@ -29,7 +29,7 @@ export default defineConfig({
     : 'html',
   use: {
     baseURL: process.env.ORANGEHRM_BASE_URL ?? process.env.PLAYWRIGHT_BASE_URL,
-    headless: process.env.PLAYWRIGHT_HEADLESS === 'true',
+    headless: false,
     trace: traceMode,
     screenshot: screenshotMode,
     video: videoMode,

@@ -1,0 +1,711 @@
+{
+  "startedAt": "2026-07-23T15:40:15.930Z",
+  "script": "inject-xray-test-exection-with-artefacts.js",
+  "context": {
+    "project": "AIM",
+    "summary": "SauceDemo login execution",
+    "testIds": [
+      "AIM-253"
+    ],
+    "files": [
+      "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-1-ouvrir-la-page-de-connexion-saucedemo.png",
+      "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-2-saisir-le-nom-d-utilisateur.png",
+      "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-3-saisir-le-mot-de-passe.png",
+      "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-4-cliquer-sur-le-bouton-login.png",
+      "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-5-verifier-l-acces-a-la-page-inventaire.png",
+      "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-summary.html",
+      "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-manifest.json"
+    ],
+    "linkIssue": "AIM-253",
+    "manifestOut": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-manifest-login-saucedemo.json",
+    "maxAttempts": 12,
+    "delayMs": 3000
+  },
+  "events": [
+    {
+      "at": "2026-07-23T15:40:15.931Z",
+      "type": "input_resolved",
+      "payload": {
+        "project": "AIM",
+        "summary": "SauceDemo login execution",
+        "testIds": [
+          "AIM-253"
+        ],
+        "files": [
+          {
+            "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-1-ouvrir-la-page-de-connexion-saucedemo.png",
+            "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-1-ouvrir-la-page-de-connexion-saucedemo.png",
+            "exists": true,
+            "size": 30499
+          },
+          {
+            "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-2-saisir-le-nom-d-utilisateur.png",
+            "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-2-saisir-le-nom-d-utilisateur.png",
+            "exists": true,
+            "size": 31038
+          },
+          {
+            "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-3-saisir-le-mot-de-passe.png",
+            "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-3-saisir-le-mot-de-passe.png",
+            "exists": true,
+            "size": 30118
+          },
+          {
+            "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-4-cliquer-sur-le-bouton-login.png",
+            "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-4-cliquer-sur-le-bouton-login.png",
+            "exists": true,
+            "size": 331109
+          },
+          {
+            "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-5-verifier-l-acces-a-la-page-inventaire.png",
+            "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-5-verifier-l-acces-a-la-page-inventaire.png",
+            "exists": true,
+            "size": 331109
+          },
+          {
+            "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-summary.html",
+            "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-summary.html",
+            "exists": true,
+            "size": 1695
+          },
+          {
+            "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-manifest.json",
+            "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-manifest.json",
+            "exists": true,
+            "size": 2107
+          }
+        ],
+        "linkIssue": "AIM-253",
+        "manifestOut": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-manifest-login-saucedemo.json",
+        "maxAttempts": 12,
+        "delayMs": 3000
+      }
+    },
+    {
+      "at": "2026-07-23T15:40:15.931Z",
+      "type": "runtime_env_validation",
+      "payload": {
+        "requiredKeys": [
+          "JIRA_BASE_URL",
+          "JIRA_EMAIL",
+          "JIRA_API_TOKEN",
+          "JIRA_PROJECT_KEY",
+          "XRAY_CLIENT_ID",
+          "XRAY_CLIENT_SECRET"
+        ],
+        "presentKeys": [
+          "JIRA_BASE_URL",
+          "JIRA_EMAIL",
+          "JIRA_API_TOKEN",
+          "JIRA_PROJECT_KEY",
+          "XRAY_CLIENT_ID",
+          "XRAY_CLIENT_SECRET"
+        ],
+        "missingKeys": [],
+        "source": "process.env + mcp.servers[\"jira-xray-tools\"].env"
+      }
+    },
+    {
+      "at": "2026-07-23T15:40:15.931Z",
+      "type": "cli_invocation",
+      "payload": {
+        "label": "create_test_execution",
+        "command": [
+          "node",
+          "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/cli.js",
+          "create-test-execution",
+          "--summary",
+          "SauceDemo login execution",
+          "--project",
+          "AIM"
+        ]
+      }
+    },
+    {
+      "at": "2026-07-23T15:40:17.220Z",
+      "type": "cli_result",
+      "payload": {
+        "label": "create_test_execution",
+        "command": [
+          "node",
+          "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/cli.js",
+          "create-test-execution",
+          "--summary",
+          "SauceDemo login execution",
+          "--project",
+          "AIM"
+        ],
+        "exitCode": 0,
+        "signal": null,
+        "stdout": "◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]\n{\n  \"command\": \"create-test-execution\",\n  \"testExecution\": {\n    \"id\": \"10874\",\n    \"key\": \"AIM-256\",\n    \"self\": \"https://aimtesting.atlassian.net/rest/api/3/issue/10874\"\n  }\n}\n",
+        "stderr": "",
+        "parsedJson": {
+          "command": "create-test-execution",
+          "testExecution": {
+            "id": "10874",
+            "key": "AIM-256",
+            "self": "https://aimtesting.atlassian.net/rest/api/3/issue/10874"
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-07-23T15:40:17.221Z",
+      "type": "cli_invocation",
+      "payload": {
+        "label": "link_issue",
+        "command": [
+          "node",
+          "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/cli.js",
+          "link-issue",
+          "--test-exec-key",
+          "AIM-256",
+          "--issue-key",
+          "AIM-253"
+        ]
+      }
+    },
+    {
+      "at": "2026-07-23T15:40:18.073Z",
+      "type": "cli_result",
+      "payload": {
+        "label": "link_issue",
+        "command": [
+          "node",
+          "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/cli.js",
+          "link-issue",
+          "--test-exec-key",
+          "AIM-256",
+          "--issue-key",
+          "AIM-253"
+        ],
+        "exitCode": 0,
+        "signal": null,
+        "stdout": "◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]\n{\n  \"command\": \"link-issue\",\n  \"ok\": true,\n  \"testExecutionKey\": \"AIM-256\",\n  \"issueKey\": \"AIM-253\",\n  \"linkType\": \"Test\"\n}\n",
+        "stderr": "",
+        "parsedJson": {
+          "command": "link-issue",
+          "ok": true,
+          "testExecutionKey": "AIM-256",
+          "issueKey": "AIM-253",
+          "linkType": "Test"
+        }
+      }
+    },
+    {
+      "at": "2026-07-23T15:40:18.073Z",
+      "type": "cli_invocation",
+      "payload": {
+        "label": "add_tests",
+        "command": [
+          "node",
+          "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/cli.js",
+          "add-tests",
+          "--test-exec-id",
+          "10874",
+          "--test-ids",
+          "AIM-253"
+        ]
+      }
+    },
+    {
+      "at": "2026-07-23T15:40:20.708Z",
+      "type": "cli_result",
+      "payload": {
+        "label": "add_tests",
+        "command": [
+          "node",
+          "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/cli.js",
+          "add-tests",
+          "--test-exec-id",
+          "10874",
+          "--test-ids",
+          "AIM-253"
+        ],
+        "exitCode": 0,
+        "signal": null,
+        "stdout": "◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }\n{\n  \"command\": \"add-tests\",\n  \"ok\": true,\n  \"testExecutionId\": \"10874\",\n  \"testIds\": [\n    \"AIM-253\"\n  ]\n}\n",
+        "stderr": "",
+        "parsedJson": null
+      }
+    },
+    {
+      "at": "2026-07-23T15:40:20.709Z",
+      "type": "cli_invocation",
+      "payload": {
+        "label": "get_test_run_attempt_1",
+        "command": [
+          "node",
+          "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/cli.js",
+          "get-test-run",
+          "--test-exec-id",
+          "10874",
+          "--test-id",
+          "AIM-253"
+        ]
+      }
+    },
+    {
+      "at": "2026-07-23T15:40:23.901Z",
+      "type": "cli_result",
+      "payload": {
+        "label": "get_test_run_attempt_1",
+        "command": [
+          "node",
+          "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/cli.js",
+          "get-test-run",
+          "--test-exec-id",
+          "10874",
+          "--test-id",
+          "AIM-253"
+        ],
+        "exitCode": 0,
+        "signal": null,
+        "stdout": "◇ injected env (0) from .env // tip: ⌘ override existing { override: true }\n{\n  \"command\": \"get-test-run\",\n  \"testExecutionId\": \"10874\",\n  \"testId\": \"AIM-253\",\n  \"run\": {\n    \"id\": \"6a6235e49b4ae959f23352df\",\n    \"status\": \"TO DO\"\n  }\n}\n",
+        "stderr": "",
+        "parsedJson": null
+      }
+    },
+    {
+      "at": "2026-07-23T15:40:26.903Z",
+      "type": "cli_invocation",
+      "payload": {
+        "label": "get_test_run_attempt_2",
+        "command": [
+          "node",
+          "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/cli.js",
+          "get-test-run",
+          "--test-exec-id",
+          "10874",
+          "--test-id",
+          "AIM-253"
+        ]
+      }
+    },
+    {
+      "at": "2026-07-23T15:40:33.011Z",
+      "type": "cli_result",
+      "payload": {
+        "label": "get_test_run_attempt_2",
+        "command": [
+          "node",
+          "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/cli.js",
+          "get-test-run",
+          "--test-exec-id",
+          "10874",
+          "--test-id",
+          "AIM-253"
+        ],
+        "exitCode": 0,
+        "signal": null,
+        "stdout": "◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }\n{\n  \"command\": \"get-test-run\",\n  \"testExecutionId\": \"10874\",\n  \"testId\": \"AIM-253\",\n  \"run\": {\n    \"id\": \"6a6235e49b4ae959f23352df\",\n    \"status\": \"TO DO\"\n  }\n}\n",
+        "stderr": "",
+        "parsedJson": null
+      }
+    },
+    {
+      "at": "2026-07-23T15:40:36.013Z",
+      "type": "cli_invocation",
+      "payload": {
+        "label": "get_test_run_attempt_3",
+        "command": [
+          "node",
+          "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/cli.js",
+          "get-test-run",
+          "--test-exec-id",
+          "10874",
+          "--test-id",
+          "AIM-253"
+        ]
+      }
+    },
+    {
+      "at": "2026-07-23T15:40:38.456Z",
+      "type": "cli_result",
+      "payload": {
+        "label": "get_test_run_attempt_3",
+        "command": [
+          "node",
+          "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/cli.js",
+          "get-test-run",
+          "--test-exec-id",
+          "10874",
+          "--test-id",
+          "AIM-253"
+        ],
+        "exitCode": 0,
+        "signal": null,
+        "stdout": "◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }\n{\n  \"command\": \"get-test-run\",\n  \"testExecutionId\": \"10874\",\n  \"testId\": \"AIM-253\",\n  \"run\": {\n    \"id\": \"6a6235e49b4ae959f23352df\",\n    \"status\": \"TO DO\"\n  }\n}\n",
+        "stderr": "",
+        "parsedJson": null
+      }
+    },
+    {
+      "at": "2026-07-23T15:40:41.458Z",
+      "type": "cli_invocation",
+      "payload": {
+        "label": "get_test_run_attempt_4",
+        "command": [
+          "node",
+          "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/cli.js",
+          "get-test-run",
+          "--test-exec-id",
+          "10874",
+          "--test-id",
+          "AIM-253"
+        ]
+      }
+    },
+    {
+      "at": "2026-07-23T15:40:44.511Z",
+      "type": "cli_result",
+      "payload": {
+        "label": "get_test_run_attempt_4",
+        "command": [
+          "node",
+          "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/cli.js",
+          "get-test-run",
+          "--test-exec-id",
+          "10874",
+          "--test-id",
+          "AIM-253"
+        ],
+        "exitCode": 0,
+        "signal": null,
+        "stdout": "◇ injected env (0) from .env // tip: ⌘ override existing { override: true }\n{\n  \"command\": \"get-test-run\",\n  \"testExecutionId\": \"10874\",\n  \"testId\": \"AIM-253\",\n  \"run\": {\n    \"id\": \"6a6235e49b4ae959f23352df\",\n    \"status\": \"TO DO\"\n  }\n}\n",
+        "stderr": "",
+        "parsedJson": null
+      }
+    },
+    {
+      "at": "2026-07-23T15:40:47.513Z",
+      "type": "cli_invocation",
+      "payload": {
+        "label": "get_test_run_attempt_5",
+        "command": [
+          "node",
+          "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/cli.js",
+          "get-test-run",
+          "--test-exec-id",
+          "10874",
+          "--test-id",
+          "AIM-253"
+        ]
+      }
+    },
+    {
+      "at": "2026-07-23T15:40:50.081Z",
+      "type": "cli_result",
+      "payload": {
+        "label": "get_test_run_attempt_5",
+        "command": [
+          "node",
+          "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/cli.js",
+          "get-test-run",
+          "--test-exec-id",
+          "10874",
+          "--test-id",
+          "AIM-253"
+        ],
+        "exitCode": 0,
+        "signal": null,
+        "stdout": "◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }\n{\n  \"command\": \"get-test-run\",\n  \"testExecutionId\": \"10874\",\n  \"testId\": \"AIM-253\",\n  \"run\": {\n    \"id\": \"6a6235e49b4ae959f23352df\",\n    \"status\": \"TO DO\"\n  }\n}\n",
+        "stderr": "",
+        "parsedJson": null
+      }
+    },
+    {
+      "at": "2026-07-23T15:40:53.083Z",
+      "type": "cli_invocation",
+      "payload": {
+        "label": "get_test_run_attempt_6",
+        "command": [
+          "node",
+          "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/cli.js",
+          "get-test-run",
+          "--test-exec-id",
+          "10874",
+          "--test-id",
+          "AIM-253"
+        ]
+      }
+    },
+    {
+      "at": "2026-07-23T15:40:55.505Z",
+      "type": "cli_result",
+      "payload": {
+        "label": "get_test_run_attempt_6",
+        "command": [
+          "node",
+          "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/cli.js",
+          "get-test-run",
+          "--test-exec-id",
+          "10874",
+          "--test-id",
+          "AIM-253"
+        ],
+        "exitCode": 0,
+        "signal": null,
+        "stdout": "◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }\n{\n  \"command\": \"get-test-run\",\n  \"testExecutionId\": \"10874\",\n  \"testId\": \"AIM-253\",\n  \"run\": {\n    \"id\": \"6a6235e49b4ae959f23352df\",\n    \"status\": \"TO DO\"\n  }\n}\n",
+        "stderr": "",
+        "parsedJson": null
+      }
+    },
+    {
+      "at": "2026-07-23T15:40:58.507Z",
+      "type": "cli_invocation",
+      "payload": {
+        "label": "get_test_run_attempt_7",
+        "command": [
+          "node",
+          "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/cli.js",
+          "get-test-run",
+          "--test-exec-id",
+          "10874",
+          "--test-id",
+          "AIM-253"
+        ]
+      }
+    },
+    {
+      "at": "2026-07-23T15:41:00.847Z",
+      "type": "cli_result",
+      "payload": {
+        "label": "get_test_run_attempt_7",
+        "command": [
+          "node",
+          "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/cli.js",
+          "get-test-run",
+          "--test-exec-id",
+          "10874",
+          "--test-id",
+          "AIM-253"
+        ],
+        "exitCode": 0,
+        "signal": null,
+        "stdout": "◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]\n{\n  \"command\": \"get-test-run\",\n  \"testExecutionId\": \"10874\",\n  \"testId\": \"AIM-253\",\n  \"run\": {\n    \"id\": \"6a6235e49b4ae959f23352df\",\n    \"status\": \"TO DO\"\n  }\n}\n",
+        "stderr": "",
+        "parsedJson": {
+          "command": "get-test-run",
+          "testExecutionId": "10874",
+          "testId": "AIM-253",
+          "run": {
+            "id": "6a6235e49b4ae959f23352df",
+            "status": "TO DO"
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-07-23T15:41:00.848Z",
+      "type": "test_run_resolved",
+      "payload": {
+        "attempt": 7,
+        "probeTestId": "AIM-253",
+        "testExecutionId": "10874",
+        "runId": "6a6235e49b4ae959f23352df"
+      }
+    },
+    {
+      "at": "2026-07-23T15:41:00.848Z",
+      "type": "cli_invocation",
+      "payload": {
+        "label": "upload_evidence",
+        "command": [
+          "node",
+          "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/cli.js",
+          "upload-evidence",
+          "--test-run-id",
+          "6a6235e49b4ae959f23352df",
+          "--files",
+          "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-1-ouvrir-la-page-de-connexion-saucedemo.png,/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-2-saisir-le-nom-d-utilisateur.png,/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-3-saisir-le-mot-de-passe.png,/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-4-cliquer-sur-le-bouton-login.png,/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-5-verifier-l-acces-a-la-page-inventaire.png,/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-summary.html,/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-manifest.json"
+        ]
+      }
+    },
+    {
+      "at": "2026-07-23T15:41:15.105Z",
+      "type": "cli_result",
+      "payload": {
+        "label": "upload_evidence",
+        "command": [
+          "node",
+          "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/cli.js",
+          "upload-evidence",
+          "--test-run-id",
+          "6a6235e49b4ae959f23352df",
+          "--files",
+          "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-1-ouvrir-la-page-de-connexion-saucedemo.png,/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-2-saisir-le-nom-d-utilisateur.png,/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-3-saisir-le-mot-de-passe.png,/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-4-cliquer-sur-le-bouton-login.png,/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-5-verifier-l-acces-a-la-page-inventaire.png,/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-summary.html,/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-manifest.json"
+        ],
+        "exitCode": 0,
+        "signal": null,
+        "stdout": "◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }\n{\n  \"command\": \"upload-evidence\",\n  \"testRunId\": \"6a6235e49b4ae959f23352df\",\n  \"files\": [\n    \"/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-1-ouvrir-la-page-de-connexion-saucedemo.png\",\n    \"/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-2-saisir-le-nom-d-utilisateur.png\",\n    \"/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-3-saisir-le-mot-de-passe.png\",\n    \"/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-4-cliquer-sur-le-bouton-login.png\",\n    \"/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-5-verifier-l-acces-a-la-page-inventaire.png\",\n    \"/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-summary.html\",\n    \"/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-manifest.json\"\n  ],\n  \"uploaded\": [\n    {\n      \"id\": \"step-1-ouvrir-la-page-de-connexion-saucedemo.png\",\n      \"filename\": \"step-1-ouvrir-la-page-de-connexion-saucedemo.png\",\n      \"fileSize\": 30499\n    },\n    {\n      \"id\": \"step-2-saisir-le-nom-d-utilisateur.png\",\n      \"filename\": \"step-2-saisir-le-nom-d-utilisateur.png\",\n      \"fileSize\": 31038\n    },\n    {\n      \"id\": \"step-3-saisir-le-mot-de-passe.png\",\n      \"filename\": \"step-3-saisir-le-mot-de-passe.png\",\n      \"fileSize\": 30118\n    },\n    {\n      \"id\": \"step-4-cliquer-sur-le-bouton-login.png\",\n      \"filename\": \"step-4-cliquer-sur-le-bouton-login.png\",\n      \"fileSize\": 331109\n    },\n    {\n      \"id\": \"step-5-verifier-l-acces-a-la-page-inventaire.png\",\n      \"filename\": \"step-5-verifier-l-acces-a-la-page-inventaire.png\",\n      \"fileSize\": 331109\n    },\n    {\n      \"id\": \"run-summary.html\",\n      \"filename\": \"run-summary.html\",\n      \"fileSize\": 1695\n    },\n    {\n      \"id\": \"run-manifest.json\",\n      \"filename\": \"run-manifest.json\",\n      \"fileSize\": 2107\n    }\n  ]\n}\n",
+        "stderr": "",
+        "parsedJson": null
+      }
+    }
+  ],
+  "finishedAt": "2026-07-23T15:41:15.107Z",
+  "status": "success",
+  "result": {
+    "ok": true,
+    "reason": null,
+    "result": {
+      "cli": {
+        "create_test_execution": {
+          "ok": true,
+          "exitCode": 0,
+          "stdout": "◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]\n{\n  \"command\": \"create-test-execution\",\n  \"testExecution\": {\n    \"id\": \"10874\",\n    \"key\": \"AIM-256\",\n    \"self\": \"https://aimtesting.atlassian.net/rest/api/3/issue/10874\"\n  }\n}\n",
+          "stderr": "",
+          "parsed": {
+            "command": "create-test-execution",
+            "testExecution": {
+              "id": "10874",
+              "key": "AIM-256",
+              "self": "https://aimtesting.atlassian.net/rest/api/3/issue/10874"
+            }
+          }
+        },
+        "link_issue": {
+          "ok": true,
+          "exitCode": 0,
+          "stdout": "◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]\n{\n  \"command\": \"link-issue\",\n  \"ok\": true,\n  \"testExecutionKey\": \"AIM-256\",\n  \"issueKey\": \"AIM-253\",\n  \"linkType\": \"Test\"\n}\n",
+          "stderr": "",
+          "parsed": {
+            "command": "link-issue",
+            "ok": true,
+            "testExecutionKey": "AIM-256",
+            "issueKey": "AIM-253",
+            "linkType": "Test"
+          }
+        },
+        "add_tests": {
+          "ok": true,
+          "exitCode": 0,
+          "stdout": "◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }\n{\n  \"command\": \"add-tests\",\n  \"ok\": true,\n  \"testExecutionId\": \"10874\",\n  \"testIds\": [\n    \"AIM-253\"\n  ]\n}\n",
+          "stderr": "",
+          "parsed": null
+        },
+        "get_test_run_attempt_1": {
+          "ok": true,
+          "exitCode": 0,
+          "stdout": "◇ injected env (0) from .env // tip: ⌘ override existing { override: true }\n{\n  \"command\": \"get-test-run\",\n  \"testExecutionId\": \"10874\",\n  \"testId\": \"AIM-253\",\n  \"run\": {\n    \"id\": \"6a6235e49b4ae959f23352df\",\n    \"status\": \"TO DO\"\n  }\n}\n",
+          "stderr": "",
+          "parsed": null
+        },
+        "get_test_run_attempt_2": {
+          "ok": true,
+          "exitCode": 0,
+          "stdout": "◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }\n{\n  \"command\": \"get-test-run\",\n  \"testExecutionId\": \"10874\",\n  \"testId\": \"AIM-253\",\n  \"run\": {\n    \"id\": \"6a6235e49b4ae959f23352df\",\n    \"status\": \"TO DO\"\n  }\n}\n",
+          "stderr": "",
+          "parsed": null
+        },
+        "get_test_run_attempt_3": {
+          "ok": true,
+          "exitCode": 0,
+          "stdout": "◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }\n{\n  \"command\": \"get-test-run\",\n  \"testExecutionId\": \"10874\",\n  \"testId\": \"AIM-253\",\n  \"run\": {\n    \"id\": \"6a6235e49b4ae959f23352df\",\n    \"status\": \"TO DO\"\n  }\n}\n",
+          "stderr": "",
+          "parsed": null
+        },
+        "get_test_run_attempt_4": {
+          "ok": true,
+          "exitCode": 0,
+          "stdout": "◇ injected env (0) from .env // tip: ⌘ override existing { override: true }\n{\n  \"command\": \"get-test-run\",\n  \"testExecutionId\": \"10874\",\n  \"testId\": \"AIM-253\",\n  \"run\": {\n    \"id\": \"6a6235e49b4ae959f23352df\",\n    \"status\": \"TO DO\"\n  }\n}\n",
+          "stderr": "",
+          "parsed": null
+        },
+        "get_test_run_attempt_5": {
+          "ok": true,
+          "exitCode": 0,
+          "stdout": "◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }\n{\n  \"command\": \"get-test-run\",\n  \"testExecutionId\": \"10874\",\n  \"testId\": \"AIM-253\",\n  \"run\": {\n    \"id\": \"6a6235e49b4ae959f23352df\",\n    \"status\": \"TO DO\"\n  }\n}\n",
+          "stderr": "",
+          "parsed": null
+        },
+        "get_test_run_attempt_6": {
+          "ok": true,
+          "exitCode": 0,
+          "stdout": "◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }\n{\n  \"command\": \"get-test-run\",\n  \"testExecutionId\": \"10874\",\n  \"testId\": \"AIM-253\",\n  \"run\": {\n    \"id\": \"6a6235e49b4ae959f23352df\",\n    \"status\": \"TO DO\"\n  }\n}\n",
+          "stderr": "",
+          "parsed": null
+        },
+        "get_test_run_attempt_7": {
+          "ok": true,
+          "exitCode": 0,
+          "stdout": "◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]\n{\n  \"command\": \"get-test-run\",\n  \"testExecutionId\": \"10874\",\n  \"testId\": \"AIM-253\",\n  \"run\": {\n    \"id\": \"6a6235e49b4ae959f23352df\",\n    \"status\": \"TO DO\"\n  }\n}\n",
+          "stderr": "",
+          "parsed": {
+            "command": "get-test-run",
+            "testExecutionId": "10874",
+            "testId": "AIM-253",
+            "run": {
+              "id": "6a6235e49b4ae959f23352df",
+              "status": "TO DO"
+            }
+          }
+        },
+        "upload_evidence": {
+          "ok": true,
+          "exitCode": 0,
+          "stdout": "◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }\n{\n  \"command\": \"upload-evidence\",\n  \"testRunId\": \"6a6235e49b4ae959f23352df\",\n  \"files\": [\n    \"/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-1-ouvrir-la-page-de-connexion-saucedemo.png\",\n    \"/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-2-saisir-le-nom-d-utilisateur.png\",\n    \"/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-3-saisir-le-mot-de-passe.png\",\n    \"/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-4-cliquer-sur-le-bouton-login.png\",\n    \"/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-5-verifier-l-acces-a-la-page-inventaire.png\",\n    \"/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-summary.html\",\n    \"/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-manifest.json\"\n  ],\n  \"uploaded\": [\n    {\n      \"id\": \"step-1-ouvrir-la-page-de-connexion-saucedemo.png\",\n      \"filename\": \"step-1-ouvrir-la-page-de-connexion-saucedemo.png\",\n      \"fileSize\": 30499\n    },\n    {\n      \"id\": \"step-2-saisir-le-nom-d-utilisateur.png\",\n      \"filename\": \"step-2-saisir-le-nom-d-utilisateur.png\",\n      \"fileSize\": 31038\n    },\n    {\n      \"id\": \"step-3-saisir-le-mot-de-passe.png\",\n      \"filename\": \"step-3-saisir-le-mot-de-passe.png\",\n      \"fileSize\": 30118\n    },\n    {\n      \"id\": \"step-4-cliquer-sur-le-bouton-login.png\",\n      \"filename\": \"step-4-cliquer-sur-le-bouton-login.png\",\n      \"fileSize\": 331109\n    },\n    {\n      \"id\": \"step-5-verifier-l-acces-a-la-page-inventaire.png\",\n      \"filename\": \"step-5-verifier-l-acces-a-la-page-inventaire.png\",\n      \"fileSize\": 331109\n    },\n    {\n      \"id\": \"run-summary.html\",\n      \"filename\": \"run-summary.html\",\n      \"fileSize\": 1695\n    },\n    {\n      \"id\": \"run-manifest.json\",\n      \"filename\": \"run-manifest.json\",\n      \"fileSize\": 2107\n    }\n  ]\n}\n",
+          "stderr": "",
+          "parsed": null
+        }
+      },
+      "steps": [],
+      "timestamp": "2026-07-23T15:40:15.931Z",
+      "project": "AIM",
+      "summary": "SauceDemo login execution",
+      "testIds": [
+        "AIM-253"
+      ],
+      "files": [
+        {
+          "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-1-ouvrir-la-page-de-connexion-saucedemo.png",
+          "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-1-ouvrir-la-page-de-connexion-saucedemo.png",
+          "exists": true,
+          "size": 30499
+        },
+        {
+          "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-2-saisir-le-nom-d-utilisateur.png",
+          "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-2-saisir-le-nom-d-utilisateur.png",
+          "exists": true,
+          "size": 31038
+        },
+        {
+          "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-3-saisir-le-mot-de-passe.png",
+          "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-3-saisir-le-mot-de-passe.png",
+          "exists": true,
+          "size": 30118
+        },
+        {
+          "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-4-cliquer-sur-le-bouton-login.png",
+          "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-4-cliquer-sur-le-bouton-login.png",
+          "exists": true,
+          "size": 331109
+        },
+        {
+          "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-5-verifier-l-acces-a-la-page-inventaire.png",
+          "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/step-5-verifier-l-acces-a-la-page-inventaire.png",
+          "exists": true,
+          "size": 331109
+        },
+        {
+          "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-summary.html",
+          "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-summary.html",
+          "exists": true,
+          "size": 1695
+        },
+        {
+          "input": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-manifest.json",
+          "absolutePath": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-login-saucedemo/run-manifest.json",
+          "exists": true,
+          "size": 2107
+        }
+      ],
+      "testExecutionKey": "AIM-256",
+      "testExecutionId": "10874",
+      "testRunId": "6a6235e49b4ae959f23352df",
+      "uploaded": null,
+      "manifest": "/Users/user/Desktop/copilotOSVScode/.agent-tmp/playwright-run-manifest-login-saucedemo.json"
+    }
+  }
+}
