@@ -1,0 +1,17 @@
+{
+  "name": "mcp-jiraxray-aqtivesolutions",
+  "version": "1.0.0",
+  "description": "MCP server AqtiveSolutions pour Jira Cloud et Xray Cloud (stdio).",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.17.5",
+    "zod": "^3.24.1"
+  }
+}

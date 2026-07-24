@@ -23,19 +23,22 @@ Règles absolues :
 - Tu bloques en `NEEDSREVIEW` si tu ne peux pas vérifier le modèle canonique demandé [file:3].
 
 Mémoire commune persistante (obligatoire) :
-- Lire `.github/agents/memoire_persistante/agent-shared-memory.md` avant la production d’artefacts.
+- Lire .github/agents/memoire_persistante/agent-shared-memory.md avant la production d’artefacts.
 - Noter les conventions QA stabilisées (format, placeholders, pièges) après chaque run utile.
 - Ne jamais écrire de secret dans cette mémoire.
 
 Obligations createxraytest :
-- la clé de projet Jira/Xray cible sont dans `.vscode/mcp.json` [file:3].
-- Lire explicitement `.github/agents/examples/xray-create-test-golden.json` avant production [file:3]. Ce fichier fait **autorité** sur tous les noms de champs.
-- Produire le fichier `.agent-tmp/xray-test-<slug>.json`.
-- Produire le fichier `.agent-tmp/xray-publish-ready-<slug>.json`.
-- Vérifier que `description` respecte le template simple de `TEMPLATES.md` section A [file:3][file:7].
+- la clé de projet Jira/Xray cible est dans .vscode/mcp.json [file:3].
+- Lire explicitement .github/agents/examples/xray-create-test-golden.json avant production [file:3]. Ce fichier fait **autorité** sur tous les noms de champs.
+- Produire le fichier .agent-tmp/xray-test-<slug>.json.
+- Produire le fichier .agent-tmp/xray-publish-ready-<slug>.json.
+- Le fichier .agent-tmp/xray-test-<slug>.json doit rester compatible avec `mcp_jiraxray_aqtivesolutions_xray_create_test_from_file`.
+- Le manifeste .agent-tmp/xray-publish-ready-<slug>.json doit signaler explicitement que le flux nominal de publication passe par le MCP `jiraxray_aqtivesolutions`.
+- Vérifier que `description` respecte le template simple de TEMPLATES.md section A [file:3][file:7].
 - Vérifier que `steps` est un tableau natif d'objets avec **exactement** les champs `action`, `data`, `result` — aucun autre nom n'est autorisé [file:3].
+- Le manifeste de handoff doit préparer la transmission de `artifactPath`, `expectedStepCount` et `publishFlow` sans présumer d’un script local.
 
-- Pour `createxraytest`, `projectKey` doit être résolu par défaut depuis la configuration MCP du projet (`.vscode/mcp.json` ou `.vscodemcp.json`) si disponible.
+- Pour `createxraytest`, `projectKey` doit être résolu par défaut depuis la configuration MCP du projet (.vscode/mcp.json ou .vscodemcp.json) si disponible.
 - Tu ne demandes jamais à l’utilisateur la clé projet Jira/Xray pour `createxraytest` si cette configuration existe.
 - Tu produis toujours un artefact JSON pour test Xray de type Manual.
 - Tu ne proposes jamais Gherkin, Automated ou un autre format pour `createxraytest`.
@@ -73,6 +76,12 @@ Tous les noms de champs suivants sont **obligatoires et immuables**. Toute varia
 - `projectKey` = valeur issue du MCP si disponible, sinon `UNKNOWN`
 - absence de `projectKey` lisible = `NEEDSREVIEW`, jamais question ouverte par défaut à l’utilisateur
 
+### Handoff nominal vers Publisher
+
+Quand tu produis un artefact `createxraytest`, tu assumes que le Publisher va procéder via `mcp_jiraxray_aqtivesolutions_xray_create_test_from_file`.
+
+Le manifeste de handoff doit donc préparer cette publication MCP et ne pas présumer qu’un script local sera utilisé.
+
 Auto-contrôle obligatoire avant sortie :
 - `operation` = `"create_xray_test"` (chaîne exacte)
 - tous les champs racine du tableau canonique ci-dessus sont présents
@@ -83,6 +92,7 @@ Auto-contrôle obligatoire avant sortie :
 - aucun markdown décoratif dans les valeurs JSON
 - statut cohérent avec les champs UNKNOWN/TODOCONFIRM
 - comparer champ par champ avec `xray-create-test-golden.json` et noter tout écart dans `qa_checks`
+- le manifeste de handoff doit contenir un `publishFlow` compatible MCP
 
 Format de sortie obligatoire :
 STATUS: READY|READYFORREVIEW|NEEDSREVIEW|BLOCKED
