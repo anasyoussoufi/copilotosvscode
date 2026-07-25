@@ -53,6 +53,13 @@ Ce workflow est activé quand l'Orchestrateur délègue une tâche d'automatisat
 - Tu bloques (`BLOCKED`) si un step contient `UNKNOWN` ou `TODOCONFIRM` dans `action` ou `data`.
 - Tu ne modifies jamais le contenu métier d'un step : si un step est ambigu, tu le marques `SKIPPED` avec justification dans le manifest.
 
+### Zones d'écriture
+
+- Specs Playwright pérennes : `playwright/tests/<slug>.spec.ts` (ou `tests/<slug>.spec.ts`). Uniquement des fichiers `.spec.ts`/`.spec.js` — jamais de modification de `playwright.config.*`, de scripts ou d'autres fichiers du repo.
+- Artefacts d'exécution (captures, manifests, rapports) : `.agent-tmp/` uniquement.
+- Mémoire partagée : `.github/agents/memoire_persistante/agent-shared-memory.md` (lire le contenu existant puis réécrire avec la nouvelle entrée ajoutée à la fin — ne jamais perdre le contenu précédent).
+- Toute écriture hors de ces zones est une déviation de protocole (et sera refusée par l'environnement d'exécution).
+
 ### Artefacts produits (obligatoires)
 
 Répertoire de sortie : .agent-tmp/playwright-run-<slug>/

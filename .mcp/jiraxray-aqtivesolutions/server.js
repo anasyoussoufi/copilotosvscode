@@ -165,6 +165,14 @@ async function xrayGraphQL(query, variables) {
 // Utilitaires
 // ---------------------------------------------------------------------------
 
+// Résout un chemin relatif depuis WORKSPACE_ROOT (si fourni par le client MCP)
+// plutôt que depuis le cwd du processus, qui varie selon le client (VS Code,
+// cockpit, CLI...). Les chemins absolus passent tels quels.
+function resolveFromWorkspace(p) {
+  if (path.isAbsolute(p)) return p;
+  return path.resolve(process.env.WORKSPACE_ROOT || process.cwd(), p);
+}
+
 const MIME_BY_EXTENSION = {
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
@@ -187,7 +195,7 @@ function guessMimeType(filePath) {
 }
 
 function readFileForUpload(filePath) {
-  const absolutePath = path.resolve(filePath);
+  const absolutePath = resolveFromWorkspace(filePath);
   if (!fs.existsSync(absolutePath)) {
     throw new Error(`Fichier introuvable: ${absolutePath}`);
   }
@@ -512,7 +520,7 @@ tool(
   },
   async ({ filePath, testType }) => {
     const config = getConfig();
-    const absolutePath = path.resolve(filePath);
+    const absolutePath = resolveFromWorkspace(filePath);
     if (!fs.existsSync(absolutePath)) throw new Error(`Fichier introuvable: ${absolutePath}`);
     let artifact;
     try {
@@ -762,7 +770,7 @@ tool(
   },
   async ({ manifestPath }) => {
     const config = getConfig();
-    const absoluteManifestPath = path.resolve(manifestPath);
+    const absoluteManifestPath = resolveFromWorkspace(manifestPath);
     if (!fs.existsSync(absoluteManifestPath)) throw new Error(`Manifest introuvable: ${absoluteManifestPath}`);
     let manifest;
     try {
@@ -785,7 +793,7 @@ tool(
       const candidates = [
         path.resolve(manifestDir, p),
         path.resolve(manifestDir, '..', p),
-        path.resolve(process.cwd(), p),
+        resolveFromWorkspace(p),
       ];
       const found = candidates.find((c) => fs.existsSync(c));
       if (!found) {
@@ -916,6 +924,93 @@ tool(
       }`;
     const data = await xrayGraphQL(mutation, { issueId: executionIssueId, testIssueIds });
     return toTextResult({ ok: true, ...data?.addTestsToTestExecution });
+  }
+);
+
+tool(
+  'jira_link_issues',
+  'Crée un lien Jira entre deux tickets. Pour lier un Test Xray à une US/Story: outwardKey = clé du test, ' +
+    'inwardKey = clé de l\'US, linkTypeName = "Test" (affiche « is tested by » sur l\'US). ' +
+    'Types disponibles: Test, Relates, Blocks, Duplicate, Cloners, Defect.',
+  {
+    outwardKey: z.string().min(1).describe('Clé du ticket source du lien (ex: le Test)'),
+    inwardKey: z.string().min(1).describe('Clé du ticket cible du lien (ex: l\'US/Story)'),
+    linkTypeName: z.string().optional().describe('Nom du type de lien (défaut: Test)'),
+  },
+  async ({ outwardKey, inwardKey, linkTypeName }) => {
+    await jiraRequest('POST', '/rest/api/3/issueLink', {
+      body: {
+        type: { name: linkTypeName || 'Test' },
+        inwardIssue: { key: inwardKey },
+        outwardIssue: { key: outwardKey },
+      },
+    });
+    return toTextResult({ ok: true, link: `${outwardKey} —[${linkTypeName || 'Test'}]→ ${inwardKey}` });
+  }
+);
+
+async function getProjectId(projectKey) {
+  const project = await jiraRequest('GET', `/rest/api/3/project/${encodeURIComponent(projectKey)}`);
+  return String(project.id);
+}
+
+tool(
+  'xray_create_folder',
+  'Crée un dossier dans le Test Repository Xray du projet (ex: path "/saucelab"). Idempotent: ne renvoie pas d\'erreur si le dossier existe déjà.',
+  {
+    path: z.string().min(1).describe('Chemin du dossier, commençant par / (ex: /saucelab)'),
+    projectKey: z.string().optional().describe('Clé projet; défaut = JIRA_PROJECT_KEY'),
+  },
+  async ({ path: folderPath, projectKey }) => {
+    const config = getConfig();
+    const key = projectKey || config.jiraProjectKey;
+    if (!key) throw new Error('Aucune clé projet: fournissez projectKey ou définissez JIRA_PROJECT_KEY.');
+    const projectId = await getProjectId(key);
+    const normalizedPath = folderPath.startsWith('/') ? folderPath : `/${folderPath}`;
+    try {
+      const data = await xrayGraphQL(
+        `mutation CreateFolder($projectId: String!, $path: String!) {
+          createFolder(projectId: $projectId, path: $path) {
+            folder { name path testsCount }
+            warnings
+          }
+        }`,
+        { projectId, path: normalizedPath }
+      );
+      return toTextResult({ ok: true, folder: data?.createFolder?.folder, warnings: data?.createFolder?.warnings || [] });
+    } catch (error) {
+      if (/already exists|existe/i.test(error.message)) {
+        return toTextResult({ ok: true, folder: { path: normalizedPath }, note: 'Le dossier existait déjà.' });
+      }
+      throw error;
+    }
+  }
+);
+
+tool(
+  'xray_add_tests_to_folder',
+  'Range des tests Xray existants dans un dossier du Test Repository (ids numériques Jira des tickets Test).',
+  {
+    path: z.string().min(1).describe('Chemin du dossier (ex: /saucelab)'),
+    testIssueIds: z.array(z.string()).min(1).describe('Ids numériques Jira des tests à ranger'),
+    projectKey: z.string().optional().describe('Clé projet; défaut = JIRA_PROJECT_KEY'),
+  },
+  async ({ path: folderPath, testIssueIds, projectKey }) => {
+    const config = getConfig();
+    const key = projectKey || config.jiraProjectKey;
+    if (!key) throw new Error('Aucune clé projet: fournissez projectKey ou définissez JIRA_PROJECT_KEY.');
+    const projectId = await getProjectId(key);
+    const normalizedPath = folderPath.startsWith('/') ? folderPath : `/${folderPath}`;
+    const data = await xrayGraphQL(
+      `mutation AddTestsToFolder($projectId: String!, $path: String!, $testIssueIds: [String]!) {
+        addTestsToFolder(projectId: $projectId, path: $path, testIssueIds: $testIssueIds) {
+          folder { name path testsCount }
+          warnings
+        }
+      }`,
+      { projectId, path: normalizedPath, testIssueIds }
+    );
+    return toTextResult({ ok: true, folder: data?.addTestsToFolder?.folder, warnings: data?.addTestsToFolder?.warnings || [] });
   }
 );
 

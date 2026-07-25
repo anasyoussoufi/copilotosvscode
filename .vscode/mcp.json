@@ -3,7 +3,9 @@
     "playwright": {
       "command": "npx",
       "args": [
-        "@playwright/mcp@latest"
+        "@playwright/mcp@latest",
+        "--browser=chromium",
+        "--isolated"
       ],
       "type": "stdio"
     },
@@ -14,20 +16,7 @@
       ],
       "type": "stdio",
       "env": {
-        "JIRA_BASE_URL": "https://aimtesting.atlassian.net",
-        "JIRA_EMAIL": "anas.youssoufi@gmail.com",
-        "JIRA_API_TOKEN": "REPLACE_WITH_JIRA_API_TOKEN",
-        "JIRA_PROJECT_KEY": "AIM",
-        "XRAY_CLIENT_ID": "REPLACE_WITH_XRAY_CLIENT_ID",
-        "XRAY_CLIENT_SECRET": "REPLACE_WITH_XRAY_CLIENT_SECRET"
-      }
-    },
-    "jira-xray-tools": {
-      "command": "node",
-      "args": [
-        "/Users/user/Desktop/copilotOSVScode/.mcp/jira-xray-tools/dist/mcp.js"
-      ],
-      "env": {
+        "WORKSPACE_ROOT": "/Users/user/Desktop/copilotOSVScode",
         "JIRA_BASE_URL": "https://aimtesting.atlassian.net",
         "JIRA_EMAIL": "anas.youssoufi@gmail.com",
         "JIRA_API_TOKEN": "REPLACE_WITH_JIRA_API_TOKEN",

@@ -3,3 +3,4 @@
 .env.*
 !.env.examplenode_modules/
 .agent-tmp/
+cockpit/config.json

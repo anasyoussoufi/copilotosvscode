@@ -1,0 +1,18 @@
+{
+  "name": "agent-cockpit",
+  "version": "1.0.0",
+  "description": "UI web de pilotage de l'Orchestrateur multi-agents Jira/Xray : chat, visualisation temps réel, gestion des MCP.",
+  "main": "server/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "ws": "^8.18.0"
+  }
+}

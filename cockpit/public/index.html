@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agent Cockpit — Orchestrateur Jira/Xray</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <h1>Agent Cockpit</h1>
+      <span class="brand-sub">Orchestrateur Jira / Xray</span>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="console">Console</button>
+      <button class="tab" data-tab="agents">Agents</button>
+      <button class="tab" data-tab="mcp">MCP</button>
+      <button class="tab" data-tab="settings">Paramètres</button>
+    </nav>
+    <div class="conn" id="conn-indicator" title="Connexion WebSocket">
+      <span class="conn-dot"></span><span id="conn-label">connexion…</span>
+    </div>
+  </header>
+
+  <!-- ===================== CONSOLE ===================== -->
+  <main class="panel active" id="panel-console">
+    <section class="chat">
+      <div class="chat-messages" id="chat-messages">
+        <div class="chat-empty" id="chat-empty">
+          <p>💬 Parlez à l'Orchestrateur.</p>
+          <p class="hint">Exemple : « Crée un test Xray pour le login Saucedemo, automatise-le avec Playwright et publie l'exécution avec les preuves. »</p>
+          <p class="hint warn" id="model-warning" hidden>⚠️ Aucun modèle configuré — allez dans l'onglet Paramètres.</p>
+        </div>
+      </div>
+      <form class="chat-input" id="chat-form">
+        <textarea id="chat-text" rows="2" placeholder="Votre demande à l'Orchestrateur…"></textarea>
+        <div class="chat-actions">
+          <button type="button" class="btn ghost" id="btn-reset" title="Nouvelle conversation">↺</button>
+          <button type="submit" class="btn primary" id="btn-send">Envoyer</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="flow">
+      <div class="flow-head">
+        <h2>Activité temps réel</h2>
+        <button class="btn ghost small" id="btn-clear-flow">effacer</button>
+      </div>
+      <div class="flow-canvas" id="flow-canvas">
+        <svg id="flow-svg"></svg>
+        <div class="flow-columns">
+          <div class="flow-col" id="col-core">
+            <div class="col-title">Pilotage</div>
+          </div>
+          <div class="flow-col" id="col-agents">
+            <div class="col-title">Agents</div>
+          </div>
+          <div class="flow-col" id="col-tools">
+            <div class="col-title">Outils MCP</div>
+          </div>
+        </div>
+      </div>
+      <div class="artifacts">
+        <h3>Artefacts &amp; liens</h3>
+        <div class="artifact-list" id="artifact-list"><span class="muted">rien pour l'instant</span></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== AGENTS ===================== -->
+  <main class="panel" id="panel-agents">
+    <div class="cards" id="agents-cards"></div>
+    <dialog id="agent-dialog">
+      <div class="dialog-head">
+        <h2 id="agent-dialog-title"></h2>
+        <button class="btn ghost" id="agent-dialog-close">✕</button>
+      </div>
+      <pre id="agent-dialog-body"></pre>
+    </dialog>
+  </main>
+
+  <!-- ===================== MCP ===================== -->
+  <main class="panel" id="panel-mcp">
+    <div class="cards" id="mcp-cards"></div>
+  </main>
+
+  <!-- ===================== PARAMÈTRES ===================== -->
+  <main class="panel" id="panel-settings">
+    <div class="settings-card">
+      <h2>Connexion au modèle</h2>
+      <p class="muted">L'Orchestrateur appelle une API compatible OpenAI (chat/completions). Choisissez un préréglage ou saisissez vos valeurs.</p>
+      <label>Préréglage
+        <select id="set-preset">
+          <option value="github">GitHub Models (API GitHub Copilot/Models)</option>
+          <option value="deepseek">DeepSeek</option>
+          <option value="ollama">Ollama (modèle local)</option>
+          <option value="lmstudio">LM Studio (modèle local)</option>
+          <option value="openai">OpenAI</option>
+          <option value="custom">Personnalisé</option>
+        </select>
+      </label>
+      <label>URL de base
+        <input id="set-baseurl" type="text" placeholder="http://localhost:11434/v1" />
+      </label>
+      <label>Clé API <span class="muted" id="set-key-state"></span>
+        <input id="set-apikey" type="password" placeholder="laisser vide pour conserver la clé actuelle" />
+      </label>
+      <label>Modèle
+        <input id="set-model" type="text" placeholder="ex: gpt-4o-mini, llama3.1, openai/gpt-4o" />
+      </label>
+      <div class="settings-actions">
+        <button class="btn primary" id="btn-save-settings">Enregistrer</button>
+        <button class="btn" id="btn-test-settings">Tester la connexion</button>
+        <span id="settings-status" class="muted"></span>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
